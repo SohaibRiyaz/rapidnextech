@@ -1,4 +1,5 @@
-import { ArrowDown, Check, MessageCircle, Mic } from "lucide-react"
+import { ArrowDown, Check, MessageCircle } from "lucide-react"
+import { DemoVideo } from "@/components/DemoVideo"
 import { MeshGradient } from "@/components/mesh-gradient"
 import { primaryCta, secondaryCta, textLink } from "@/components/dental/styles"
 import { PILOT, SETUP_WAIVED_NOTE, WHATSAPP_CONTACT_URL } from "@/lib/clinics-config"
@@ -70,55 +71,18 @@ export function ClinicsHero() {
             </ul>
           </div>
 
-          <ExampleChat />
+          {/* Lg: as tall as the viewport allows (4:5), never wider than 420px. */}
+          <DemoVideo
+            src="/videos/RapidNexTech_WhatsApp_Demo.mp4"
+            poster="/videos/whatsapp-demo-poster.jpg"
+            ariaLabel="90-second demo of the WhatsApp assistant replying to a patient at a demo clinic"
+            playLabel="Play the 90-second WhatsApp demo video"
+            caption="90-second demo: what a patient sees on WhatsApp. Lumière is a demo clinic."
+            className="lg:max-w-[min(420px,calc((100vh-13rem)*0.8))]"
+            glow
+          />
         </div>
       </div>
     </section>
-  )
-}
-
-/** Illustrative WhatsApp exchange (clearly labelled as an example, not a real patient). */
-function ExampleChat() {
-  const bubble = "max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-sm"
-  return (
-    <figure className="relative mx-auto w-full max-w-md lg:max-w-none" aria-label="Example WhatsApp conversation with the AI receptionist">
-      <div className="absolute -inset-4 rounded-[2rem] theme-glow opacity-60 blur-2xl" aria-hidden="true" />
-      <div className="relative rounded-2xl border border-border bg-card p-4 shadow-2xl sm:p-5">
-        <div className="mb-4 flex items-center justify-between gap-3 border-b border-border pb-3">
-          <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
-              <MessageCircle className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <div>
-              <p className="text-sm font-semibold text-card-foreground">Your clinic · WhatsApp</p>
-              <p className="text-xs text-muted-foreground">Replies instantly, 24/7</p>
-            </div>
-          </div>
-          <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">Example</span>
-        </div>
-
-        <div className="space-y-3">
-          <p className={`${bubble} bg-muted text-foreground`} lang="ar" dir="rtl">
-            مرحبا، كم سعر جلسة الليزر؟
-          </p>
-          <p className={`${bubble} ml-auto bg-primary/10 text-foreground`} lang="ar" dir="rtl">
-            أهلاً وسهلاً! يعتمد السعر على المنطقة المراد علاجها. هل تفضّل موعد استشارة هذا الأسبوع؟
-          </p>
-          <p className={`${bubble} flex items-center gap-2 bg-muted text-foreground`}>
-            <Mic className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-            <span>
-              Voice note · 0:09 <span className="text-muted-foreground">(&ldquo;Thursday evening works&rdquo;)</span>
-            </span>
-          </p>
-          <p className={`${bubble} ml-auto bg-primary/10 text-foreground`}>
-            Thank you! I&apos;ve sent your request for Thursday evening to our team. They&apos;ll confirm the time with
-            you here.
-          </p>
-        </div>
-      </div>
-      <figcaption className="mt-3 text-center text-xs text-muted-foreground">
-        Example conversation. Replies come from your clinic&apos;s own information.
-      </figcaption>
-    </figure>
   )
 }
