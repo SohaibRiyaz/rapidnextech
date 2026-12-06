@@ -17,7 +17,7 @@ export type CallHandlingItem = IconText & { tip?: { label: string; text: string 
 export type VerticalContent = {
   vertical: Vertical
   /** Page path, used for canonical URL, JSON-LD and in-page links. */
-  path: "/" | "/dental"
+  path: "/hvac" | "/dental"
 
   seo: {
     title: string

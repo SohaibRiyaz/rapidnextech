@@ -1,10 +1,20 @@
 "use client"
 
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Play } from "lucide-react"
 import { cn } from "@/lib/utils"
 
+/** Window event that starts a DemoVideo from elsewhere on the page (detail: the video's id). */
+export const DEMO_VIDEO_PLAY_EVENT = "demo-video:play"
+
+/** Start the DemoVideo with this id (call it from a click, so the browser allows sound). */
+export function playDemoVideo(id: string) {
+  window.dispatchEvent(new CustomEvent(DEMO_VIDEO_PLAY_EVENT, { detail: id }))
+}
+
 type DemoVideoProps = {
+  /** Lets other buttons start this video with playDemoVideo(id), and link to it with #id. */
+  id?: string
   src: string
   poster: string
   caption?: string
@@ -24,6 +34,7 @@ type DemoVideoProps = {
  * starts playback with sound and hides the button, and the native controls take over from there.
  */
 export function DemoVideo({
+  id,
   src,
   poster,
   caption,
@@ -46,8 +57,18 @@ export function DemoVideo({
     video.focus({ preventScroll: true })
   }
 
+  // playDemoVideo(id) from another button (e.g. the hero's "Watch the 90-second demo").
+  useEffect(() => {
+    if (!id) return
+    const onPlay = (e: Event) => {
+      if ((e as CustomEvent<string>).detail === id) play()
+    }
+    window.addEventListener(DEMO_VIDEO_PLAY_EVENT, onPlay)
+    return () => window.removeEventListener(DEMO_VIDEO_PLAY_EVENT, onPlay)
+  })
+
   return (
-    <figure className={cn("relative mx-auto w-full max-w-[420px]", className)}>
+    <figure id={id} className={cn("relative mx-auto w-full max-w-[420px] scroll-mt-24", className)}>
       {glow ? <div className="absolute -inset-4 bottom-6 rounded-[2rem] theme-glow opacity-60 blur-2xl" aria-hidden="true" /> : null}
       <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-border bg-card shadow-2xl">
         <video

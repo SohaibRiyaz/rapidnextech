@@ -16,7 +16,7 @@ import {
  * - HVAC agent ("Grace", HVAC_RETELL_AGENT_ID): HVAC job summary.
  * - Windows agent ("Emma", WINDOWS_RETELL_AGENT_ID): window & door job summary.
  * - Dental agent ("Maya", NEXT_PUBLIC_RETELL_AGENT_ID), or no dental id configured: the original dental
- *   summary, unchanged. (/clinics currently reuses the dental agent, so its calls land here too.)
+ *   summary, unchanged. (the clinics homepage currently reuses the dental agent, so its calls land here too.)
  * - Any other agent: a generic summary of whatever the call analysis contains.
  * - Verifies x-retell-signature against the RAW body with RETELL_API_KEY (the key with the webhook badge).
  * - call_started / call_ended / anything else: acknowledged only.

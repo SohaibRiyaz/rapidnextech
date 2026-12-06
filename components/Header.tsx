@@ -6,9 +6,10 @@ import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
 import { usePathname } from "next/navigation"
 import { ThemeSwitcher } from "./theme-switcher"
-import { Menu, X } from "lucide-react"
+import { Menu, MessageCircle, X } from "lucide-react"
 import { useThemeContext } from "@/context/theme-context"
-import { HeaderNav } from "./header-nav"
+import { CLINICS_NAV, HeaderNav, type SiteVariant } from "./header-nav"
+import { DEMO_WA } from "@/lib/contact"
 import { serviceCategories, servicesData } from "@/lib/services-data"
 import { siteConfig, telHref } from "@/lib/site-config"
 import { trackEvent } from "@/lib/analytics"
@@ -20,8 +21,8 @@ import {
 } from "@/components/ui/accordion"
 
 const primaryNavigation = [
-  { name: "AI Receptionist for HVAC", href: "/" },
-  { name: "Pricing", href: "/#pricing" },
+  { name: "AI Receptionist for HVAC", href: "/hvac" },
+  { name: "Pricing", href: "/hvac#pricing" },
 ]
 
 const secondaryNavigation = [
@@ -30,10 +31,19 @@ const secondaryNavigation = [
   { name: "Contact", href: "/contact" },
 ]
 
+const outlineButtonClass =
+  "inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-xl border-2 border-primary/70 px-4 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+
 const pilotButtonClass =
   "inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-md shadow-primary/20 transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
 
-export default function Header() {
+/**
+ * variant "clinics" (default, every page except the US ones): clinics nav, no phone number,
+ * "Try the demo on WhatsApp" + "Free pilot". variant "us" (/hvac, /dental, /demo/*): the US header with
+ * the +1 number and Free Pilot to the page's pilot form. Chosen in components/conditional-layout.tsx.
+ */
+export default function Header({ variant = "clinics" }: { variant?: SiteVariant }) {
+  const clinics = variant === "clinics"
   const [isOpen, setIsOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const pathname = usePathname()
@@ -54,8 +64,8 @@ export default function Header() {
 
   const isDark = mode === "dark" || color === "black"
   const isMedspaVoiceLP = pathname === "/solutions/never-miss-a-medspa-call"
-  // Free Pilot goes to the form for the offer the visitor is looking at (HVAC on "/" and everywhere else).
-  const pilotHref = pathname === "/dental" ? "/dental#pilot" : "/#pilot"
+  // US header: Free Pilot goes to the form for the offer the visitor is looking at (dental on /dental, else HVAC).
+  const pilotHref = pathname === "/dental" ? "/dental#pilot" : "/hvac#pilot"
   const effectiveDark = isDark || isMedspaVoiceLP
 
   const headerBgClass = isMedspaVoiceLP
@@ -114,10 +124,31 @@ export default function Header() {
 
         {/* Desktop Nav */}
         <div className="hidden lg:flex items-center">
-          <HeaderNav />
+          <HeaderNav variant={variant} />
         </div>
 
         {/* Desktop actions */}
+        {clinics ? (
+          <div className="hidden lg:flex items-center gap-2 xl:gap-3">
+            <ThemeSwitcher />
+            <Link href="/#pricing" className={outlineButtonClass}>
+              Free pilot
+            </Link>
+            <a
+              href={DEMO_WA}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent("clinics_header_demo_click", { location: "header" })}
+              className={`${pilotButtonClass} gap-2 px-4`}
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <span>
+                Try the demo<span className="hidden xl:inline"> on WhatsApp</span>
+                <span className="sr-only xl:hidden"> on WhatsApp</span>
+              </span>
+            </a>
+          </div>
+        ) : (
         <div className="hidden lg:flex items-center gap-3">
           <a
             href={telHref(siteConfig.publicPhone)}
@@ -131,6 +162,7 @@ export default function Header() {
             Free Pilot
           </Link>
         </div>
+        )}
 
         {/* Mobile Menu Button */}
         <div className="lg:hidden flex items-center gap-2">
@@ -158,6 +190,41 @@ export default function Header() {
             className={`lg:hidden absolute top-full left-0 right-0 ${effectiveDark ? (isMedspaVoiceLP ? "bg-[#0A0A0A]" : "bg-gray-950") : "bg-white"
               } border-t border-border overflow-hidden`}
           >
+            {clinics ? (
+            <div className="container mx-auto px-6 pt-6 pb-40 flex flex-col gap-4 h-full overflow-y-auto">
+              <a
+                href={DEMO_WA}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${pilotButtonClass} min-h-[48px] w-full gap-2 text-base`}
+                onClick={() => {
+                  trackEvent("clinics_header_demo_click", { location: "mobile-menu" })
+                  setIsOpen(false)
+                }}
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                Try the demo on WhatsApp
+              </a>
+              <Link href="/#pricing" className={`${outlineButtonClass} min-h-[48px] w-full text-base`} onClick={() => setIsOpen(false)}>
+                Free pilot
+              </Link>
+
+              {CLINICS_NAV.map((item) => (
+                <Link key={item.name} href={item.href} className={mobileLinkClass(item.href)} onClick={() => setIsOpen(false)}>
+                  {item.name}
+                </Link>
+              ))}
+              <Link href="/hvac" className="flex min-h-[44px] items-center text-base font-semibold text-muted-foreground hover:text-primary" onClick={() => setIsOpen(false)}>
+                For US HVAC
+              </Link>
+
+              {secondaryNavigation.map((item) => (
+                <Link key={item.name} href={item.href} className={mobileLinkClass(item.href)} onClick={() => setIsOpen(false)}>
+                  {item.name}
+                </Link>
+              ))}
+            </div>
+            ) : (
             <div className="container mx-auto px-6 pt-6 pb-40 flex flex-col gap-4 h-full overflow-y-auto">
               <Link href={pilotHref} className={`${pilotButtonClass} min-h-[48px] w-full text-base`} onClick={() => setIsOpen(false)}>
                 Start your free pilot
@@ -212,6 +279,7 @@ export default function Header() {
                 Call {siteConfig.publicPhone.display}
               </a>
             </div>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

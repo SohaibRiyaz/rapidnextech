@@ -33,6 +33,8 @@ export type AnalyticsEvent =
   | "clinics_voice_demo_click"
   | "clinics_hero_demo_click"
   | "clinics_hero_pricing_click"
+  | "clinics_hero_video_click"
+  | "clinics_header_demo_click"
   | "clinics_products_calling_demo_click"
   | "clinics_sticky_cta_click"
   | "hvac_showcase_play"

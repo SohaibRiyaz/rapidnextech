@@ -47,7 +47,7 @@ function DentalProductCallout() {
     <section className="theme-bg theme-transition py-16 md:py-20">
       <div className="container mx-auto px-4">
         <Link
-          href="/"
+          href="/dental"
           className="group mx-auto flex max-w-4xl flex-col gap-6 rounded-3xl border border-border/70 bg-background/70 p-7 shadow-sm transition-all hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10 sm:flex-row sm:items-center"
         >
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">

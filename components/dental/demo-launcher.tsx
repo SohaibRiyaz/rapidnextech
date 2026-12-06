@@ -26,7 +26,7 @@ const DENTAL_NOTES = [
 
 /**
  * Every setting is optional. Leave them all out (as /dental does) and the
- * demo behaves exactly as the dental demo always has. Other pages (e.g. /clinics) pass their own values.
+ * demo behaves exactly as the dental demo always has. Other pages (e.g. the clinics homepage) pass their own values.
  */
 export type DemoLauncherProps = {
   location: string
@@ -53,7 +53,7 @@ export type DemoLauncherProps = {
   /**
    * Shows the optional "Want the call summary?" email field before a call. A valid email is sent with the
    * call as metadata.visitor_email; /api/retell-webhook emails that visitor a copy of the summary.
-   * Off by default (e.g. /clinics).
+   * Off by default (e.g. the clinics homepage).
    */
   emailSummary?: boolean
 }
@@ -149,8 +149,8 @@ export function DemoLauncher({
   const endedRef = useRef(false)
 
   useEffect(() => {
-    // Pages without their own #pilot form send visitors to the homepage form.
-    if (!document.getElementById("pilot")) setPilotHref("/#pilot")
+    // Pages without their own #pilot form send visitors to the HVAC pilot form.
+    if (!document.getElementById("pilot")) setPilotHref("/hvac#pilot")
     return () => {
       // Leaving the page mid-call: hang up so the call (and its minutes) stop.
       callRef.current?.end().catch(() => {})

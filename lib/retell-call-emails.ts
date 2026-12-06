@@ -260,7 +260,7 @@ ${summaryBlockHtml(p.heading, p.summary, rows)}
 
 const VISITOR_COPY: Record<Exclude<AgentKind, "generic">, { label: string; demoPath: string; pilotPath: string }> = {
   dental: { label: "Dental", demoPath: "/dental#try-it", pilotPath: "/dental#pilot" },
-  hvac: { label: "HVAC", demoPath: "/#voice-demo", pilotPath: "/#pilot" },
+  hvac: { label: "HVAC", demoPath: "/hvac#voice-demo", pilotPath: "/hvac#pilot" },
   windows: { label: "Windows & Doors", demoPath: `${WINDOWS_DEMO_PATH}#voice-demo`, pilotPath: "/contact?vertical=windows" },
 }
 

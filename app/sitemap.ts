@@ -158,12 +158,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.9,
   }))
 
-  // "/" (HVAC) is in staticPages; /dental comes from industrySolutions. The old HVAC pages and
-  // /solutions/dental-clinics are redirects now. Med spa, real estate and diet & nutrition stay noindexed.
+  // "/" (clinics, Gulf & Egypt) is in staticPages; /dental comes from industrySolutions. /clinics, the old
+  // HVAC pages and /solutions/dental-clinics are redirects now. Med spa, real estate and diet & nutrition
+  // stay noindexed.
 
-  // Gulf & Egypt clinics offer (WhatsApp + AI calling).
-  const clinicsPage: MetadataRoute.Sitemap = [
-    { url: absoluteSiteUrl("/clinics"), lastModified: currentDate, changeFrequency: "monthly" as const, priority: 0.9 },
+  // US HVAC offer (the homepage until the clinics offer moved to "/").
+  const hvacPage: MetadataRoute.Sitemap = [
+    { url: absoluteSiteUrl("/hvac"), lastModified: currentDate, changeFrequency: "monthly" as const, priority: 0.9 },
   ]
 
   // Custom-software industry pages: only published pages with index: true. The hub is listed once
@@ -185,7 +186,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...staticPages,
     ...servicePages,
     ...solutionPages,
-    ...clinicsPage,
+    ...hvacPage,
     ...industryPages,
     ...blogPages,
     ...portfolioPages,

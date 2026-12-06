@@ -69,9 +69,13 @@ export const HVAC_PHONE_SYSTEMS = ["RingCentral", "Google Voice", "Grasshopper",
 export const HVAC_FIELD_SOFTWARE_OPTIONS = ["ServiceTitan", "Housecall Pro", "Jobber", "FieldEdge", "None", "Other"] as const
 export const HVAC_ANSWER_WHEN = ["After hours & weekends", "When nobody picks up", "Both", "Not sure"] as const
 
+/**
+ * The HVAC form asks for 4 things only: name, company, phone, email (plus consent). The plan is a hidden
+ * field set by the pricing buttons. The other fields stay optional so older submissions still validate.
+ */
 export const hvacPilotRequestSchema = z.object({
-  companyName: trimmed("Company name", 120),
-  ownerName: trimmed("Owner / decision-maker name", 120),
+  companyName: trimmed("Company", 120),
+  ownerName: trimmed("Name", 120),
   email: z.string().trim().min(1, "Email is required").max(200).email("Enter a valid email address"),
   phone: z
     .string()
@@ -79,7 +83,7 @@ export const hvacPilotRequestSchema = z.object({
     .min(1, "Phone is required")
     .max(40, "Phone is too long")
     .refine((v) => v.replace(/\D/g, "").length >= 10, "Enter a valid phone number"),
-  cityState: trimmed("Service area city / state", 120),
+  cityState: z.string().trim().max(120).optional().transform((v) => (v ? v : undefined)),
   trucks: optionalSelect(HVAC_TRUCKS),
   callsPerWeek: optionalSelect(CALLS_PER_WEEK),
   phoneSystem: optionalSelect(HVAC_PHONE_SYSTEMS),

@@ -21,22 +21,50 @@ const topLinkClass = cn(
     "bg-transparent px-3 text-foreground hover:bg-primary/10 hover:text-primary data-[active]:text-primary",
 )
 
-function TopLink({ href, children }: { href: string; children: React.ReactNode }) {
+function TopLink({ href, className, children }: { href: string; className?: string; children: React.ReactNode }) {
     return (
         <NavigationMenuItem>
             <Link href={href} legacyBehavior passHref>
-                <NavigationMenuLink className={topLinkClass}>{children}</NavigationMenuLink>
+                <NavigationMenuLink className={cn(topLinkClass, className)}>{children}</NavigationMenuLink>
             </Link>
         </NavigationMenuItem>
     )
 }
 
-export function HeaderNav() {
+/** "clinics": every page except the US ones. "us": /hvac, /dental, /demo/* (see conditional-layout.tsx). */
+export type SiteVariant = "clinics" | "us"
+
+/** Clinics nav (header and mobile menu). Sections of the clinics homepage. */
+export const CLINICS_NAV = [
+    { name: "How it works", href: "/#how-it-works" },
+    { name: "Demo", href: "/#demo" },
+    { name: "Pricing", href: "/#pricing" },
+    { name: "FAQ", href: "/#faq" },
+]
+
+export function HeaderNav({ variant = "clinics" }: { variant?: SiteVariant }) {
+    if (variant === "clinics") {
+        return (
+            <NavigationMenu>
+                <NavigationMenuList className="gap-0.5 xl:gap-1">
+                    {CLINICS_NAV.map((item) => (
+                        <TopLink key={item.href} href={item.href} className="px-2.5 xl:px-3">
+                            {item.name}
+                        </TopLink>
+                    ))}
+                    <TopLink href="/hvac" className="px-2.5 text-xs font-medium text-muted-foreground xl:px-3">
+                        For US HVAC
+                    </TopLink>
+                </NavigationMenuList>
+            </NavigationMenu>
+        )
+    }
+
     return (
         <NavigationMenu>
             <NavigationMenuList className="gap-1">
-                <TopLink href="/">AI Receptionist for HVAC</TopLink>
-                <TopLink href="/#pricing">Pricing</TopLink>
+                <TopLink href="/hvac">AI Receptionist for HVAC</TopLink>
+                <TopLink href="/hvac#pricing">Pricing</TopLink>
 
                 {/* Mega Menu: custom software services (former "What We Do") */}
                 <NavigationMenuItem>

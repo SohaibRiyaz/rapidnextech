@@ -1,4 +1,4 @@
-import { Check, Info, PhoneCall, Sparkles } from "lucide-react"
+import { Check, Info, PhoneCall, ShieldCheck, Sparkles } from "lucide-react"
 import { SectionHeading } from "@/components/dental/section-heading"
 import { card, primaryCta, secondaryCta, sectionAnchor, sectionY } from "@/components/dental/styles"
 import {
@@ -8,21 +8,16 @@ import {
   OVERAGE,
   PILOT,
   PLANS,
+  PILOT_BOOKING_NOTE,
   SETUP_WAIVED_NOTE,
-  WHATSAPP_CONTACT_URL,
-  formatUsdPrice,
-  whatsappWithText,
+  TRUST_LINE,
   type ClinicPlan,
 } from "@/lib/clinics-config"
+import { approxUsd, formatAed } from "@/lib/clinics-pricing"
+import { TALK_TO_US_WA, talkToUsWa } from "@/lib/contact"
 import { cn } from "@/lib/utils"
 import { ConversationTip } from "./conversation-tip"
 import { TrackedLink } from "./tracked-link"
-
-function planMessage(plan: ClinicPlan) {
-  return plan.id === "group"
-    ? `Hi, I'd like to talk about the Clinic Group plan for our clinics`
-    : `Hi, I'd like to start the free pilot on the ${plan.name} plan for my clinic`
-}
 
 function PlanCard({ plan }: { plan: ClinicPlan }) {
   const headingId = `clinic-plan-${plan.id}`
@@ -44,11 +39,12 @@ function PlanCard({ plan }: { plan: ClinicPlan }) {
       <h3 id={headingId} className="text-xl font-bold">
         {plan.name}
       </h3>
-      <p className="mt-4 flex items-baseline gap-1.5">
-        {plan.priceFrom ? <span className="text-base font-medium text-muted-foreground">from</span> : null}
-        <span className="text-4xl font-bold tracking-tight">{formatUsdPrice(plan.price)}</span>
-        <span className="text-muted-foreground">/month</span>
+      <p className="mt-4 flex flex-wrap items-baseline gap-x-1.5">
+        {plan.price.from ? <span className="text-base font-medium text-muted-foreground">from</span> : null}
+        <span className="text-4xl font-bold tracking-tight">{formatAed(plan.price.aed)}</span>
+        <span className="text-muted-foreground">/mo</span>
       </p>
+      <p className="mt-1 text-sm text-muted-foreground">{approxUsd(plan.price.usd)}</p>
       <p className="mt-2 flex items-center text-sm text-muted-foreground">
         <span>
           Up to <span className="font-semibold text-foreground">{plan.conversations.toLocaleString("en-US")}</span>{" "}
@@ -70,7 +66,7 @@ function PlanCard({ plan }: { plan: ClinicPlan }) {
       </div>
 
       <TrackedLink
-        href={whatsappWithText(planMessage(plan))}
+        href={talkToUsWa(plan.name)}
         event="clinics_plan_click"
         params={{ plan: plan.id }}
         className={cn(popular ? primaryCta : secondaryCta, "mt-8 w-full")}
@@ -92,7 +88,7 @@ export function ClinicsPricing() {
         <SectionHeading
           id="clinics-pricing-title"
           eyebrow="Pricing"
-          title="Simple monthly plans in USD"
+          title="Simple monthly plans in AED"
           intro="Every plan includes the WhatsApp AI receptionist. Add AI calling to any plan."
         />
 
@@ -116,13 +112,16 @@ export function ClinicsPricing() {
             </h3>
             <p className="mt-1 leading-relaxed text-muted-foreground">
               Answers missed calls on a local number your clinic forwards to. {CALLING_ADDON.includedMinutes} call
-              minutes included, then {formatUsdPrice(CALLING_ADDON.perMinuteAfter)}/min. {CALLING_ADDON.note}
+              minutes included, then {formatAed(CALLING_ADDON.perMinuteAfterAed)}/min. {CALLING_ADDON.note}
             </p>
           </div>
-          <p className="shrink-0 text-2xl font-bold">
-            +{formatUsdPrice(CALLING_ADDON.price)}
-            <span className="text-base font-normal text-muted-foreground">/month</span>
-          </p>
+          <div className="shrink-0 md:text-right">
+            <p className="text-2xl font-bold">
+              +{formatAed(CALLING_ADDON.aed)}
+              <span className="text-base font-normal text-muted-foreground">/mo</span>
+            </p>
+            <p className="text-sm text-muted-foreground">{approxUsd(CALLING_ADDON.usd)}</p>
+          </div>
         </article>
 
         {/* Terms for all plans */}
@@ -144,6 +143,12 @@ export function ClinicsPricing() {
           </p>
         </div>
 
+        {/* Data handling: one short trust line (details in the FAQ). */}
+        <p className="mx-auto mt-4 flex max-w-4xl items-start justify-center gap-2 text-center text-sm text-muted-foreground">
+          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+          <span>{TRUST_LINE}</span>
+        </p>
+
         {/* Pilot */}
         <div
           id="pilot"
@@ -156,9 +161,10 @@ export function ClinicsPricing() {
               {pilotTerms}. We set it up with your clinic&apos;s details, then you decide.{" "}
               {SETUP_WAIVED_NOTE}.
             </p>
+            <p className="mt-2 text-sm text-muted-foreground">{PILOT_BOOKING_NOTE}</p>
           </div>
           <TrackedLink
-            href={WHATSAPP_CONTACT_URL}
+            href={TALK_TO_US_WA}
             event="clinics_contact_click"
             params={{ location: "pilot" }}
             className={`${primaryCta} w-full shrink-0 md:w-auto`}

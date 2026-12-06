@@ -7,11 +7,17 @@ import { useThemeContext } from "@/context/theme-context"
 import { servicesData } from "@/lib/services-data"
 import { siteConfig, telHref } from "@/lib/site-config"
 import { trackEvent } from "@/lib/analytics"
+import type { SiteVariant } from "@/components/header-nav"
 
 const linkClass =
   "theme-text opacity-80 hover:opacity-100 hover:text-primary transition-colors text-sm inline-flex min-h-[32px] items-center"
 
-export function Footer() {
+/**
+ * variant "clinics" (default): clinics tagline and links, contact by email (no phone numbers).
+ * variant "us" (/hvac, /dental, /demo/*): the US tagline and links, with the US and UK numbers.
+ */
+export function Footer({ variant = "clinics" }: { variant?: SiteVariant }) {
+  const clinics = variant === "clinics"
   const currentYear = new Date().getFullYear()
   const { mode, color } = useThemeContext()
 
@@ -41,8 +47,14 @@ export function Footer() {
               </div>
             </Link>
             <p className="theme-text opacity-80 text-sm leading-relaxed mb-6">
-              AI receptionist for US HVAC companies and dental practices. Every missed and after-hours call answered,
-              and every job or request sent to you.
+              {clinics ? (
+                "AI receptionist for clinics in the GCC and Egypt. Also serving US home-service companies."
+              ) : (
+                <>
+                  AI receptionist for US HVAC companies and dental practices. Every missed and after-hours call answered,
+                  and every job or request sent to you.
+                </>
+              )}
             </p>
             <div className="flex gap-2">
               {[
@@ -69,13 +81,21 @@ export function Footer() {
           {/* AI receptionist + company */}
           <div className="lg:col-span-3">
             <h3 className="font-bold theme-text mb-4">AI Receptionist</h3>
-            <ul className="space-y-2">
-              <li><Link href="/" className={linkClass}>AI Receptionist for HVAC</Link></li>
-              <li><Link href="/dental" className={linkClass}>Dental practices</Link></li>
-              <li><Link href="/clinics" className={linkClass}>Clinics in the Gulf &amp; Egypt</Link></li>
-              <li><Link href="/#pricing" className={linkClass}>Pricing</Link></li>
-              <li><Link href="/#pilot" className={linkClass}>14-day free pilot</Link></li>
-            </ul>
+            {clinics ? (
+              <ul className="space-y-2">
+                <li><Link href="/" className={linkClass}>Clinics</Link></li>
+                <li><Link href="/dental" className={linkClass}>Dental</Link></li>
+                <li><Link href="/hvac" className={linkClass}>US HVAC</Link></li>
+              </ul>
+            ) : (
+              <ul className="space-y-2">
+                <li><Link href="/hvac" className={linkClass}>AI Receptionist for HVAC</Link></li>
+                <li><Link href="/dental" className={linkClass}>Dental practices</Link></li>
+                <li><Link href="/" className={linkClass}>Clinics in the Gulf &amp; Egypt</Link></li>
+                <li><Link href="/hvac#pricing" className={linkClass}>Pricing</Link></li>
+                <li><Link href="/hvac#pilot" className={linkClass}>14-day free pilot</Link></li>
+              </ul>
+            )}
 
             <h3 className="font-bold theme-text mb-4 mt-8">Company</h3>
             <ul className="space-y-2">
@@ -107,6 +127,8 @@ export function Footer() {
           <div className="lg:col-span-3">
             <h3 className="font-bold theme-text mb-4">Contact</h3>
             <ul className="space-y-2">
+              {clinics ? null : (
+              <>
               <li>
                 <a
                   href={telHref(siteConfig.publicPhone)}
@@ -123,6 +145,8 @@ export function Footer() {
                   UK: {siteConfig.ukPhone.display}
                 </a>
               </li>
+              </>
+              )}
               <li>
                 <a href={`mailto:${siteConfig.email}`} className={`${linkClass} gap-2 whitespace-nowrap`}>
                   <Mail size={16} aria-hidden="true" />

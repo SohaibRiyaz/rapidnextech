@@ -1,14 +1,9 @@
-import {
-  COEXISTENCE_ENABLED,
-  CONVERSATION_DEFINITION,
-  OVERAGE,
-  SETUP_FEE_USD,
-  formatUsdPrice,
-} from "@/lib/clinics-config"
+import { COEXISTENCE_ENABLED, CONVERSATION_DEFINITION, DATA_FACTS } from "@/lib/clinics-config"
+import { EXTRA_CONVERSATION_AED, SETUP_FEE_AED, formatAed } from "@/lib/clinics-pricing"
 import type { FaqItem } from "@/lib/seo"
 
-// Single source for the /clinics FAQ: rendered on the page and emitted as FAQPage JSON-LD.
-// Every answer comes from the product facts in lib/clinics-config.ts. Keep it that way.
+// Single source for the clinics homepage FAQ: rendered on the page and emitted as FAQPage JSON-LD.
+// Every answer comes from the product facts in lib/clinics-config.ts and lib/clinics-pricing.ts. Keep it that way.
 
 export function getClinicsFaqs(): FaqItem[] {
   return [
@@ -30,8 +25,13 @@ export function getClinicsFaqs(): FaqItem[] {
         : "Yes. Your staff can take over any conversation from the dashboard and hand it back to the AI with one tap.",
     },
     {
+      question: "Can it book straight into our system?",
+      answer:
+        "Yes. When you go live we connect it to your calendar or booking system. During the 14-day pilot it sends each booking request to your team to confirm, so no system access is needed.",
+    },
+    {
       question: "What counts as a conversation?",
-      answer: `${CONVERSATION_DEFINITION} Each plan includes a monthly number of conversations; extra conversations are ${formatUsdPrice(OVERAGE.perConversation)} each.`,
+      answer: `${CONVERSATION_DEFINITION} Each plan includes a monthly number of conversations; extra conversations are ${formatAed(EXTRA_CONVERSATION_AED)} each.`,
     },
     {
       question: "Who pays WhatsApp's fees?",
@@ -40,8 +40,8 @@ export function getClinicsFaqs(): FaqItem[] {
     },
     {
       question: "How is patient data handled?",
-      answer:
-        "The AI only collects what is needed to handle the enquiry, such as the patient's name, the treatment they are interested in and their preferred timing. It does not ask for medical records and does not give diagnoses over WhatsApp. Medical questions are passed to your team.",
+      // TODO(confirm before merge): the three data facts come from DATA_FACTS in lib/clinics-config.ts.
+      answer: `${DATA_FACTS.uses} ${DATA_FACTS.noRecords} It does not give diagnoses over WhatsApp. Medical questions are passed to your team. ${DATA_FACTS.deletion}`,
     },
     {
       question: "What happens if the AI can't answer?",
@@ -50,7 +50,7 @@ export function getClinicsFaqs(): FaqItem[] {
     },
     {
       question: "How long does setup take?",
-      answer: `We configure it with your treatments, prices, hours and rules, then test and refine it with your team before it goes live. Setup is $${SETUP_FEE_USD} per location, waived for our first 3 clinics, and the 14-day pilot is free.`,
+      answer: `We configure it with your treatments, prices, hours and rules, then test and refine it with your team before it goes live. Setup is ${formatAed(SETUP_FEE_AED)} per location, waived for our first 3 clinics, and the 14-day pilot is free.`,
     },
     {
       question: "How do we cancel?",

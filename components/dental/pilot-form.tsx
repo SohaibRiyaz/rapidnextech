@@ -8,9 +8,7 @@ import {
   ANSWER_WHEN,
   CALLS_PER_WEEK,
   HVAC_ANSWER_WHEN,
-  HVAC_FIELD_SOFTWARE_OPTIONS,
   HVAC_PHONE_SYSTEMS,
-  HVAC_TRUCKS,
   PHONE_SYSTEMS,
   PLAN_ID_TO_INTEREST,
   PLAN_INTEREST,
@@ -46,7 +44,7 @@ type FieldDef = TextField | SelectField
  * used by /contact). Validation lives in lib/pilot-request.ts (pilotRequestSchema / hvacPilotRequestSchema /
  * windowsPilotRequestSchema).
  */
-const FORMS: Record<PilotVertical, { fields: FieldDef[]; messagePlaceholder: string }> = {
+const FORMS: Record<PilotVertical, { fields: FieldDef[]; messagePlaceholder: string; noMessage?: boolean }> = {
   dental: {
     fields: [
       { kind: "text", name: "practiceName", label: "Practice name", type: "text", autoComplete: "organization", placeholder: "e.g. Bright Smile Family Dentistry", full: true },
@@ -63,20 +61,15 @@ const FORMS: Record<PilotVertical, { fields: FieldDef[]; messagePlaceholder: str
     messagePlaceholder: "Anything we should know: your hours, services, how you handle emergencies, or questions for us.",
   },
   hvac: {
+    // 4 required fields only. The plan (from the pricing buttons) travels as a hidden field.
     fields: [
-      { kind: "text", name: "companyName", label: "Company name", type: "text", autoComplete: "organization", placeholder: "e.g. Sunrise Heating & Air", full: true },
-      { kind: "text", name: "ownerName", label: "Owner / decision-maker name", type: "text", autoComplete: "name", placeholder: "e.g. Mike Johnson" },
-      { kind: "text", name: "email", label: "Email", type: "email", autoComplete: "email", placeholder: "you@yourcompany.com" },
+      { kind: "text", name: "ownerName", label: "Name", type: "text", autoComplete: "name", placeholder: "e.g. Mike Johnson" },
+      { kind: "text", name: "companyName", label: "Company", type: "text", autoComplete: "organization", placeholder: "e.g. Sunrise Heating & Air" },
       { kind: "text", name: "phone", label: "Phone", type: "tel", autoComplete: "tel", placeholder: "(555) 123-4567" },
-      { kind: "text", name: "cityState", label: "Service area city / state", type: "text", autoComplete: "address-level2", placeholder: "e.g. Tampa, FL" },
-      { kind: "select", name: "trucks", label: "Number of trucks / techs", options: HVAC_TRUCKS },
-      { kind: "select", name: "callsPerWeek", label: "Approx. missed calls per week", options: CALLS_PER_WEEK },
-      { kind: "select", name: "phoneSystem", label: "Phone system", options: HVAC_PHONE_SYSTEMS },
-      { kind: "select", name: "fieldSoftware", label: "Field service software", options: HVAC_FIELD_SOFTWARE_OPTIONS },
-      { kind: "select", name: "answerWhen", label: "When should the AI answer?", options: HVAC_ANSWER_WHEN, full: true },
-      { kind: "select", name: "planInterest", label: "Plan interest", options: PLAN_INTEREST, full: true },
+      { kind: "text", name: "email", label: "Email", type: "email", autoComplete: "email", placeholder: "you@yourcompany.com" },
     ],
-    messagePlaceholder: "Anything we should know: your service area, hours, how you handle emergencies, or questions for us.",
+    messagePlaceholder: "",
+    noMessage: true,
   },
   windows: {
     fields: [
@@ -137,7 +130,7 @@ export function PilotForm({
   const uid = useId()
   const id = (name: string) => `${uid}-${name}`
   const form = FORMS[vertical]
-  const fieldOrder = [...form.fields.map((f) => f.name), "message", "consent"]
+  const fieldOrder = [...form.fields.map((f) => f.name), ...(form.noMessage ? [] : ["message"]), "consent"]
 
   const [values, setValues] = useState<Values>(() => ({
     ...Object.fromEntries(form.fields.map((f) => [f.name, ""])),
@@ -353,6 +346,7 @@ export function PilotForm({
             <Fragment key={def.name}>{el}</Fragment>
           )
         })}
+        {form.noMessage ? null : (
         <div className="sm:col-span-2">
           {field(
             "message",
@@ -369,7 +363,13 @@ export function PilotForm({
             />,
           )}
         </div>
+        )}
       </div>
+
+      {/* Plan chosen on a pricing card (or ?plan=), when the form has no visible plan field. */}
+      {form.fields.some((f) => f.name === "planInterest") ? null : (
+        <input type="hidden" name="planInterest" value={values.planInterest ?? ""} />
+      )}
 
       {/* Honeypot: hidden from people and assistive tech; bots tend to fill it. */}
       <div aria-hidden="true" className="absolute left-[-10000px] top-auto h-px w-px overflow-hidden">

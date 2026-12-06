@@ -35,10 +35,11 @@ import {
   LANGUAGES_NOTE,
   PHONE_DEMO_NUMBER,
   PILOT,
+  PILOT_BOOKING_NOTE,
   SETUP_WAIVED_NOTE,
-  WHATSAPP_CONTACT_URL,
-  WHATSAPP_DEMO_PREFILLED_URL,
 } from "@/lib/clinics-config"
+import { formatAed } from "@/lib/clinics-pricing"
+import { DEMO_WA, TALK_TO_US_WA } from "@/lib/contact"
 import { ScrollLink } from "./scroll-link"
 import { TrackedLink } from "./tracked-link"
 
@@ -151,14 +152,14 @@ export function ClinicsProducts() {
     "Replies instantly, 24/7, on your WhatsApp Business number",
     "Answers treatment, price-range, location and hours questions from your clinic's own information",
     "Understands text and voice notes, in English and Arabic",
-    "Qualifies the enquiry (treatment, timing, budget) and captures booking requests for your team",
+    "Qualifies the enquiry (treatment, timing, budget) and books patients straight into your calendar or booking system",
     "Follows up with enquiries that went quiet",
     "Escalates urgent or sensitive cases to a person",
   ]
   const calling = [
     "Answers missed calls: busy lines, after hours, Fridays and weekends",
     "Runs on a local number your clinic forwards to; you keep your existing number",
-    "Answers common questions and captures booking requests",
+    "Answers common questions and books patients straight into your calendar or booking system",
     "Sends your team a summary after every call",
   ]
   return (
@@ -183,7 +184,7 @@ export function ClinicsProducts() {
             </h3>
             <CheckList items={whatsapp} className="flex-1 text-foreground" />
             <TrackedLink
-              href={WHATSAPP_DEMO_PREFILLED_URL}
+              href={DEMO_WA}
               event="clinics_whatsapp_demo_click"
               params={{ location: "products" }}
               className={`${primaryCta} mt-6 w-full sm:w-auto sm:self-start`}
@@ -197,7 +198,7 @@ export function ClinicsProducts() {
             <div className="flex items-start justify-between gap-3">
               <IconBadge icon={PhoneCall} />
               <span className="rounded-full border border-border px-3 py-1 text-xs font-bold uppercase tracking-wider text-foreground">
-                Add-on · +${CALLING_ADDON.price}/mo
+                Add-on · +{formatAed(CALLING_ADDON.aed)}/mo
               </span>
             </div>
             <h3 id="product-calling" className="mb-4 text-2xl font-bold">
@@ -233,7 +234,7 @@ export function ClinicsControl() {
     },
     { icon: Undo2, title: "Hand it back in one tap", text: "When your team is done, the AI picks the conversation up again." },
     { icon: Siren, title: "Urgent cases go to a person", text: "Urgent or sensitive enquiries are escalated to your staff, following your rules." },
-    { icon: LayoutDashboard, title: "See every conversation", text: "One dashboard with every chat and booking request, so nothing falls through the cracks." },
+    { icon: LayoutDashboard, title: "See every conversation", text: "One dashboard with every chat and booking, so nothing falls through the cracks." },
   ]
   return (
     <section aria-labelledby="control-title" className={`${sectionY} bg-muted/40`}>
@@ -260,7 +261,7 @@ export function ClinicsControl() {
 /* 6. How it works ----------------------------------------------------------------------------- */
 
 export function ClinicsHowItWorks() {
-  const steps: { icon: LucideIcon; title: string; text: string }[] = [
+  const steps: { icon: LucideIcon; title: string; text: string; note?: string }[] = [
     {
       icon: ClipboardList,
       title: "We set it up with your clinic's details",
@@ -275,6 +276,7 @@ export function ClinicsHowItWorks() {
       icon: Rocket,
       title: "Go live on your WhatsApp number",
       text: "Patients message the number they already use. With the calling add-on, you forward missed calls to your local AI line.",
+      note: PILOT_BOOKING_NOTE,
     },
   ]
   return (
@@ -293,6 +295,7 @@ export function ClinicsHowItWorks() {
                 {s.title}
               </h3>
               <p className="leading-relaxed text-muted-foreground">{s.text}</p>
+              {s.note ? <p className="mt-3 border-t border-border pt-3 text-sm leading-relaxed text-muted-foreground">{s.note}</p> : null}
             </li>
           ))}
         </ol>
@@ -311,7 +314,7 @@ export function ClinicsHandles() {
     { icon: Clock, text: "Opening hours, Fridays and holidays" },
     { icon: Mic, text: "Voice notes in Arabic and English" },
     { icon: Languages, text: "Patients switching between Arabic and English" },
-    { icon: CalendarCheck, text: "Booking requests sent to your team" },
+    { icon: CalendarCheck, text: "Bookings straight into your calendar or booking system" },
     { icon: BellRing, text: "Follow-ups for enquiries that went quiet" },
     { icon: Siren, text: "Urgent or sensitive cases escalated to staff" },
     { icon: PhoneMissed, text: "Missed calls, with the calling add-on" },
@@ -350,7 +353,7 @@ export function ClinicsFinalCta() {
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <TrackedLink
-                href={WHATSAPP_DEMO_PREFILLED_URL}
+                href={DEMO_WA}
                 event="clinics_whatsapp_demo_click"
                 params={{ location: "final_cta" }}
                 className={primaryCta}
@@ -358,7 +361,7 @@ export function ClinicsFinalCta() {
                 Try the WhatsApp demo <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </TrackedLink>
               <TrackedLink
-                href={WHATSAPP_CONTACT_URL}
+                href={TALK_TO_US_WA}
                 event="clinics_contact_click"
                 params={{ location: "final_cta" }}
                 className={secondaryCta}
