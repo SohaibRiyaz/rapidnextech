@@ -13,7 +13,7 @@ import type { VerticalContent } from "@/content/verticals/types"
 import { faqSchema, jsonLd, landingServiceSchema } from "@/lib/seo"
 
 /**
- * US vertical landing template ("/" = HVAC, "/dental" = dental). The section components live in
+ * US vertical landing template ("/hvac" = HVAC, "/dental" = dental). The section components live in
  * components/dental/ (historical folder name) and take all their copy from content/verticals/*.
  * Order: hero, problem, calculator, how it works, [afterHowItWorks], what it handles, demo, pilot,
  * [beforePricing], pricing, who's behind this, FAQ, final CTA.

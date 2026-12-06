@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import { MessageCircle } from "lucide-react"
 import { primaryCta } from "@/components/dental/styles"
 import { trackEvent } from "@/lib/analytics"
-import { PILOT_WHATSAPP_URL } from "@/lib/clinics-config"
+import { TALK_TO_US_WA } from "@/lib/contact"
 import { cn } from "@/lib/utils"
 
 /**
@@ -49,7 +49,7 @@ export function ClinicsMobileCtaBar() {
       )}
     >
       <a
-        href={PILOT_WHATSAPP_URL}
+        href={TALK_TO_US_WA}
         target="_blank"
         rel="noopener noreferrer"
         tabIndex={show ? 0 : -1}

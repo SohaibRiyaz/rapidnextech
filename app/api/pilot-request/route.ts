@@ -100,20 +100,25 @@ function buildNotification(data: PilotSubmission, submittedAt: Date) {
 }
 
 function buildHvacNotification(data: HvacPilotSubmission, submittedAt: Date) {
+  // The form sends name, company, phone, email (+ the plan when picked on a pricing card). Optional
+  // fields only appear in the email when a value was sent.
+  const optional: [string, string | undefined][] = [
+    ["Service area city / state", data.cityState],
+    ["Trucks / techs", data.trucks],
+    ["Missed calls per week", data.callsPerWeek],
+    ["Phone system", data.phoneSystem],
+    ["Field service software", data.fieldSoftware],
+    ["When should the AI answer?", data.answerWhen],
+    ["Message", data.message || undefined],
+  ]
   const rows: [string, string][] = [
     ["Vertical", "HVAC"],
-    ["Company name", data.companyName],
-    ["Owner / decision-maker", data.ownerName],
-    ["Email", data.email],
+    ["Name", data.ownerName],
+    ["Company", data.companyName],
     ["Phone", data.phone],
-    ["Service area city / state", data.cityState],
-    ["Trucks / techs", data.trucks ?? "—"],
-    ["Missed calls per week", data.callsPerWeek ?? "—"],
-    ["Phone system", data.phoneSystem ?? "—"],
-    ["Field service software", data.fieldSoftware ?? "—"],
-    ["When should the AI answer?", data.answerWhen ?? "—"],
+    ["Email", data.email],
     ["Plan interest", data.planInterest ?? "—"],
-    ["Message", data.message || "—"],
+    ...optional.filter((r): r is [string, string] => Boolean(r[1])),
     ["Consent", data.consent ? "Yes" : "No"],
     ["Submitted (US Eastern)", formatIn(submittedAt, "America/New_York")],
     ["Submitted (Pakistan)", formatIn(submittedAt, "Asia/Karachi")],
@@ -122,7 +127,7 @@ function buildHvacNotification(data: HvacPilotSubmission, submittedAt: Date) {
   for (const [key, value] of Object.entries(data.utm || {})) {
     if (value) rows.push([key, value])
   }
-  const subject = `[HVAC pilot] ${data.companyName} (${data.cityState})`
+  const subject = `[HVAC pilot] ${data.companyName}${data.cityState ? ` (${data.cityState})` : ""}`
   return renderNotification(subject, "New HVAC pilot request", "company", rows)
 }
 

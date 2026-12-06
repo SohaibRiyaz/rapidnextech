@@ -25,7 +25,7 @@ import { formatUsd, siteConfig } from "@/lib/site-config"
 import type { CallHandlingItem, VerticalContent } from "./types"
 
 /**
- * "/": the US HVAC offer (lead offer). Only the approved HVAC facts are used here: no stats, clients,
+ * "/hvac": the US HVAC offer. Only the approved HVAC facts are used here: no stats, clients,
  * ratings, speeds or integrations beyond what's listed. Prices and minutes come from siteConfig.pricing.
  */
 
@@ -145,7 +145,7 @@ function faqs(): FaqItem[] {
 
 export const hvacContent: VerticalContent = {
   vertical: "hvac",
-  path: "/",
+  path: "/hvac",
 
   seo: {
     title: "AI Receptionist & After-Hours Answering for HVAC Companies | RapidNexTech",

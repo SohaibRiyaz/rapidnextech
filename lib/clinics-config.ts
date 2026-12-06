@@ -1,16 +1,18 @@
 import { siteConfig } from "@/lib/site-config"
+import {
+  CALLING_ADDON_PRICE,
+  EXTRA_CONVERSATION_AED,
+  PLAN_PRICES,
+  SETUP_FEE_AED,
+  formatAed,
+  type ClinicPlanPrice,
+} from "@/lib/clinics-pricing"
 
 /**
- * Single source of truth for the /clinics page (Gulf & Egypt clinics offer).
+ * Single source of truth for the clinics homepage ("/", Gulf & Egypt clinics offer).
  * Components only read from here. Blocks tied to a null value are hidden.
+ * Prices live in lib/clinics-pricing.ts; WhatsApp links (demo bot, our team) in lib/contact.ts.
  */
-
-/** Opens the WhatsApp demo (the AI receptionist replies on this number). */
-export const WHATSAPP_DEMO_URL = "https://wa.me/18132142552"
-
-/** Opens a chat with our team, with a pre-filled first message. */
-export const WHATSAPP_CONTACT_URL =
-  "https://wa.me/18132142552?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20the%20AI%20receptionist%20for%20my%20clinic"
 
 /**
  * Phone number for the AI calling demo, e.g. "+971 4 123 4567". Every phone-demo element is hidden while null.
@@ -22,10 +24,10 @@ export const PHONE_DEMO_NUMBER = null as string | null
 export const SUMMARY_CHANNEL = "email" as "email" | "whatsapp"
 
 /* ------------------------------------------------------------------------------------------------
- * "Talk to it yourself": the browser voice demo (Retell) on /clinics
+ * "Talk to it yourself": the browser voice demo (Retell) on the clinics homepage
  *
  * TEMP-DENTAL-AGENT
- * Until a dedicated clinics agent exists, /clinics reuses the DENTAL Retell agent (an English-only
+ * Until a dedicated clinics agent exists, the clinics homepage reuses the DENTAL Retell agent (an English-only
  * dental receptionist called "Maya"). Every temporary value is tagged TEMP-DENTAL-AGENT, here and in
  * components/clinics/demo-section.tsx. Search the code for "TEMP-DENTAL-AGENT" to find them all.
  *
@@ -57,6 +59,9 @@ export const CLINIC_AGENT_NAME = "Maya"
 
 // TEMP-DENTAL-AGENT: describes the dental agent. Swap in the dedicated version below when switching.
 export const CLINIC_DEMO_INTRO = "Play the role of a patient calling a dental clinic. No signup."
+/** Label above the browser voice demo. */
+export const CLINIC_DEMO_LABEL =
+  "Demo in English (dental clinic). It speaks Arabic and English, and your version uses your clinic's details."
 // Dedicated clinics agent:
 // export const CLINIC_DEMO_INTRO = "Play the role of a patient asking about a treatment, a price or an appointment. No signup."
 
@@ -64,11 +69,8 @@ export const CLINIC_DEMO_MIC_NOTE = "Your browser will ask for microphone permis
 
 // TEMP-DENTAL-AGENT: the first two notes describe the shared dental agent. Swap in the dedicated
 // version below when switching.
-export const CLINIC_DEMO_NOTES = [
-  "Example receptionist: a dental clinic (English demo)",
-  "Your clinic's version is set up with your own treatments and prices, in English and Arabic.",
-  CLINIC_DEMO_MIC_NOTE,
-]
+// (What the first two notes said is now CLINIC_DEMO_LABEL, shown above the demo.)
+export const CLINIC_DEMO_NOTES = [CLINIC_DEMO_MIC_NOTE]
 // Dedicated clinics agent:
 // export const CLINIC_DEMO_NOTES = [
 //   "Speaks English and Arabic",
@@ -80,14 +82,12 @@ export const CLINIC_DEMO_NOTES = [
 export const COEXISTENCE_ENABLED = true as boolean
 
 export const PILOT = "14-day free pilot · no card · no contract"
-export const SETUP_FEE_USD = 399
 export const SETUP_WAIVED_NOTE = "Setup fee waived for our first 3 clinics"
 
 export type ClinicPlan = {
   id: "starter" | "growth" | "group"
   name: string
-  price: number
-  priceFrom?: boolean
+  price: ClinicPlanPrice
   badge?: string
   cta: string
   /** Line shown above the feature list, e.g. "Everything in Starter, plus:". */
@@ -100,13 +100,13 @@ export const PLANS: ClinicPlan[] = [
   {
     id: "starter",
     name: "Starter",
-    price: 149,
+    price: PLAN_PRICES.starter,
     cta: "Start the free pilot",
     features: [
       "1 WhatsApp number",
       "English + Arabic, text and voice notes",
       "Dashboard with live takeover and hand-back",
-      "Booking requests sent to your team",
+      "Books patients straight into your calendar or booking system",
       "Escalation to staff",
     ],
     conversations: 500,
@@ -114,7 +114,7 @@ export const PLANS: ClinicPlan[] = [
   {
     id: "growth",
     name: "Growth",
-    price: 299,
+    price: PLAN_PRICES.growth,
     badge: "Most popular",
     cta: "Start the free pilot",
     includesPrevious: "Everything in Starter, plus:",
@@ -129,8 +129,7 @@ export const PLANS: ClinicPlan[] = [
   {
     id: "group",
     name: "Clinic Group",
-    price: 599,
-    priceFrom: true,
+    price: PLAN_PRICES.group,
     cta: "Talk to us",
     includesPrevious: "Everything in Growth, plus:",
     features: [
@@ -145,40 +144,44 @@ export const PLANS: ClinicPlan[] = [
 
 export const CALLING_ADDON = {
   name: "AI calling add-on",
-  price: 199,
-  includedMinutes: 500,
-  perMinuteAfter: 0.3,
+  ...CALLING_ADDON_PRICE,
   note: "Local number setup included.",
 }
 
 export const OVERAGE = {
-  perConversation: 0.15,
   terms: [
-    "Extra conversations: $0.15 each",
+    `Extra conversations: ${formatAed(EXTRA_CONVERSATION_AED)} each`,
     "WhatsApp's own fees for marketing and follow-up templates are billed at cost",
-    `Setup: $${SETUP_FEE_USD} per location (waived for our first 3 clinics)`,
+    `Setup: ${formatAed(SETUP_FEE_AED)} per location (waived for our first 3 clinics)`,
     "Month-to-month, cancel anytime",
   ],
 }
 
 export const CONVERSATION_DEFINITION = "A conversation is one patient's chat thread within a day."
 
-export const EGYPT_NOTE = "Clinics in Egypt: local pricing available, message us."
+export const EGYPT_NOTE = "Egypt clinics can ask for local pricing."
 
 export const LANGUAGES_NOTE = "English and Arabic, fine-tuned with your team during setup."
 
-/** WhatsApp chat with our team, pre-filled with a message (used for plan and pilot buttons). */
-export function whatsappWithText(text: string) {
-  return `${WHATSAPP_DEMO_URL}?text=${encodeURIComponent(text)}`
+/** Direct booking (what happens once a clinic is live). */
+export const DIRECT_BOOKING = "Books patients straight into your calendar or booking system."
+
+/** How booking works during the free pilot (How it works step 3, pilot box). */
+export const PILOT_BOOKING_NOTE =
+  "During the free pilot, booking requests go to your team to confirm, so we don't need access to your systems. Direct booking is connected when you go live."
+
+/*
+ * Data handling. Plain facts only: no regulations or certifications are named.
+ * TODO(confirm before merge): each fact below must be confirmed by the owner.
+ */
+export const DATA_FACTS = {
+  // TODO(confirm before merge): it only uses the clinic's information and the patient's messages.
+  uses: "It only uses the information your clinic gives it and your patients' own messages.",
+  // TODO(confirm before merge): it doesn't access the clinic's medical records.
+  noRecords: "It doesn't access your clinic's medical records.",
+  // TODO(confirm before merge): conversation data is deleted on request when a clinic cancels.
+  deletion: "If you cancel, your conversation data is deleted on request.",
 }
 
-/** WhatsApp demo with a first message already typed (used on the "Two products" card). */
-export const WHATSAPP_DEMO_PREFILL = "Hi! I'd like to try your AI receptionist demo."
-export const WHATSAPP_DEMO_PREFILLED_URL = whatsappWithText(WHATSAPP_DEMO_PREFILL)
-
-/** Mobile bottom bar ("Start free pilot on WhatsApp"): chat with a pre-filled pilot request. */
-export const PILOT_WHATSAPP_URL = whatsappWithText("Hi, I'd like to start the 14-day free pilot for my clinic")
-
-export function formatUsdPrice(value: number) {
-  return `$${value.toLocaleString("en-US", { minimumFractionDigits: value % 1 ? 2 : 0 })}`
-}
+/** One short trust line near pricing (details in the FAQ). */
+export const TRUST_LINE = `${DATA_FACTS.uses} ${DATA_FACTS.noRecords}`

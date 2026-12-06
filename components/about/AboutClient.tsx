@@ -111,7 +111,7 @@ export default function AboutClient() {
               transition={{ duration: 0.6, delay: 0.3 }}
               className="flex flex-col sm:flex-row gap-4 justify-center"
             >
-              <Link href="/#pilot">
+              <Link href="/hvac#pilot">
                 <Button className="h-14 px-8 text-lg rounded-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg hover:shadow-primary/25 transition-all w-full sm:w-auto">
                   Start your free pilot
                 </Button>

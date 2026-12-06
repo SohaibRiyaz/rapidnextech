@@ -65,8 +65,9 @@ export default function ContactPage() {
               Start your free pilot, or just talk to us
             </h1>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-              Tell us about your HVAC company, dental practice or window &amp; door company and we&apos;ll email you {siteConfig.copy.pilotResponseTime} to book a
-              30-min onboarding call. {siteConfig.pilot.chips.join(" · ")}.
+              Clinics: talk to us on WhatsApp. HVAC companies, dental practices and window &amp; door companies: tell us
+              about your business and we&apos;ll email you {siteConfig.copy.pilotResponseTime} to book a 30-min onboarding call.{" "}
+              {siteConfig.pilot.chips.join(" · ")}.
             </p>
           </div>
 
@@ -110,7 +111,7 @@ export default function ContactPage() {
                     className="inline-flex min-h-[44px] items-center text-lg font-semibold text-foreground underline underline-offset-4 decoration-primary/60"
                   />
                   <p className="mt-2 text-sm">
-                    <Link href="/#live-demo" className={textLink}>
+                    <Link href="/hvac#live-demo" className={textLink}>
                       Or talk to it in your browser <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                   </p>

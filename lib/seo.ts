@@ -159,7 +159,7 @@ export function serviceSchema({
 }
 
 /** One Offer per pricing plan in site-config (monthly, USD). */
-export function planOffers(path = "/#pricing") {
+export function planOffers(path = "/hvac#pricing") {
   return siteConfig.pricing.plans.map((plan) => ({
     "@type": "Offer",
     name: `${plan.name} plan`,
@@ -196,7 +196,7 @@ export function dentalReceptionistServiceSchema(path = "/") {
   }
 }
 
-/** Service schema for a US vertical landing page ("/" HVAC, "/dental"), with the shared plans as offers. */
+/** Service schema for a US vertical landing page ("/hvac", "/dental"), with the shared plans as offers. */
 export function landingServiceSchema(content: VerticalContent) {
   const { seo, path } = content
   return {
@@ -210,7 +210,7 @@ export function landingServiceSchema(content: VerticalContent) {
     areaServed: { "@type": "Country", name: "United States" },
     audience: { "@type": "BusinessAudience", audienceType: seo.audience },
     availableLanguage: siteConfig.supportsSpanish ? ["English", "Spanish"] : ["English"],
-    offers: planOffers(path === "/" ? "/#pricing" : `${path}#pricing`),
+    offers: planOffers(`${path}#pricing`),
   }
 }
 

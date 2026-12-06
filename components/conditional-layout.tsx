@@ -6,6 +6,7 @@ import Header from "@/components/Header"
 import { Footer } from "@/components/Footer"
 import { FloatingWhatsAppWidget } from "@/components/whatsapp/floating-whatsapp-widget"
 import { siteConfig } from "@/lib/site-config"
+import type { SiteVariant } from "@/components/header-nav"
 import dynamic from "next/dynamic"
 
 // Separate chunks: only downloaded on the software sales routes, so other pages' bundles don't grow.
@@ -51,13 +52,18 @@ export function ConditionalLayout({ children }: ConditionalLayoutProps) {
         )
     }
 
+    // The clinics header/footer is the default. Only the US offer pages keep the US header (+1 number,
+    // Free Pilot to the page's form) and the US footer.
+    const variant: SiteVariant =
+        pathname === "/hvac" || pathname === "/dental" || pathname?.startsWith("/demo/") ? "us" : "clinics"
+
     return (
         <>
-            <Header />
+            <Header variant={variant} />
             <main className="flex-grow" role="main">
                 {children}
             </main>
-            <Footer />
+            <Footer variant={variant} />
             {siteConfig.whatsappBadgeEnabled && !isHomeServiceDemoRoute ? <FloatingWhatsAppWidget /> : null}
         </>
     )
