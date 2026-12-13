@@ -40,8 +40,7 @@ export function getClinicsFaqs(): FaqItem[] {
     },
     {
       question: "How is patient data handled?",
-      // TODO(confirm before merge): the three data facts come from DATA_FACTS in lib/clinics-config.ts.
-      answer: `${DATA_FACTS.uses} ${DATA_FACTS.noRecords} It does not give diagnoses over WhatsApp. Medical questions are passed to your team. ${DATA_FACTS.deletion}`,
+      answer: `${DATA_FACTS.uses} ${DATA_FACTS.noRecords} ${DATA_FACTS.aiService} ${DATA_FACTS.deletion}`,
     },
     {
       question: "What happens if the AI can't answer?",

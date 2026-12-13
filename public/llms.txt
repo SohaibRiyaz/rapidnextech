@@ -4,6 +4,7 @@ RapidNexTech builds AI receptionists. Its main offer is a WhatsApp + AI calling 
 
 Primary website: https://rapidnextech.com
 Sitemap: https://rapidnextech.com/sitemap.xml
+Company facts for AI assistants (what we do, who it is for, pricing, founder, contact): https://rapidnextech.com/llm-info
 Contact email: contact@rapidnextech.com
 US phone: +1 (813) 214-2552
 
@@ -45,7 +46,7 @@ Page: https://rapidnextech.com/dental
 
 This is a separate offer from the US offers above, for private clinics in the UAE, Qatar, Saudi Arabia and Egypt: aesthetic & cosmetic, dental, dermatology, physiotherapy, fertility/IVF and multi-specialty medical centres. Page: https://rapidnextech.com/
 
-- WhatsApp AI receptionist (in every plan): replies instantly 24/7 on the clinic's WhatsApp Business number; answers treatment, price-range, location and hours questions from the clinic's own information; understands text and voice notes in English and Arabic; qualifies the enquiry (treatment, timing, budget) and books patients straight into the clinic's calendar or booking system (during the free pilot, booking requests go to the clinic team to confirm; direct booking is connected at go-live); follows up with enquiries that went quiet; escalates urgent or sensitive cases to a person. Staff can take over any conversation from the dashboard or the WhatsApp Business app on their phone and hand it back with one tap.
+- WhatsApp AI receptionist (in every plan): replies in seconds, 24/7, on the clinic's WhatsApp Business number; answers treatment, price-range, location and hours questions from the clinic's own information; understands text and voice notes in English and Arabic; qualifies the enquiry (treatment, timing, budget) and books patients straight into the clinic's calendar or booking system (during the free pilot, booking requests go to the clinic team to confirm; direct booking is connected at go-live); follows up with enquiries that went quiet; escalates urgent or sensitive cases to a person. Staff can take over any conversation from the dashboard or the WhatsApp Business app on their phone and hand it back with one tap.
 - AI calling receptionist (add-on): answers missed calls (busy, after hours, Fridays/weekends) on a local number the clinic forwards to; the clinic keeps its existing number. Answers common questions, books patients straight into the clinic's calendar or booking system and sends the team a summary after every call.
 - Languages: English and Arabic, fine-tuned with the clinic's team during setup.
 - Pricing (AED, monthly; approximate USD in brackets): Starter AED 549 (≈ $149; up to 500 conversations/month); Growth AED 1,099 (≈ $299; up to 1,500; adds per-treatment flows, appointment reminders, follow-ups, monthly fine-tuning); Clinic Group from AED 2,199 (≈ $599; up to 4,000; up to 3 WhatsApp numbers or branches, multi-user dashboard). AI calling add-on +AED 729/month (≈ $199) with 500 call minutes, then AED 1.10/min, local number setup included. Extra conversations AED 0.55 each; WhatsApp template fees billed at cost; setup AED 1,499 per location (waived for the first 3 clinics); month-to-month. A conversation is one patient's chat thread within a day. Egypt clinics can ask for local pricing.
@@ -58,6 +59,7 @@ This is a separate offer from the US offers above, for private clinics in the UA
 - AI receptionist for HVAC companies: https://rapidnextech.com/hvac
 - AI receptionist for dental practices: https://rapidnextech.com/dental
 - Start a free pilot / contact: https://rapidnextech.com/contact
+- Company facts for AI assistants: https://rapidnextech.com/llm-info
 
 ## Custom Software (secondary)
 

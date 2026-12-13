@@ -10,6 +10,8 @@ export const DEMO_WA = "https://wa.me/18132142552?text=Hi!%20I'd%20like%20to%20t
 
 /** Our team's WhatsApp number (+92 331 4664279), digits only for wa.me. */
 const TEAM_WA_NUMBER = "923314664279"
+/** The same number, formatted for display (/llm-info). */
+export const TEAM_WA_DISPLAY = "+92 331 4664279"
 
 /**
  * Chat with our team. Without a plan: a general pilot enquiry. With a plan name (pricing buttons),
