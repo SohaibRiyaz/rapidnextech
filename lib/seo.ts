@@ -22,6 +22,14 @@ export const DENTAL_DESCRIPTION =
 export const COMPANY_DESCRIPTION =
   "RapidNexTech builds AI receptionists for US HVAC companies and dental practices, WhatsApp and AI calling receptionists for clinics in the Gulf and Egypt, and custom software."
 
+/** Company founder (Organization JSON-LD and /llm-info). */
+export const FOUNDER = {
+  name: "Muhammad Sohaib Riaz",
+  linkedin: "https://www.linkedin.com/in/muhammad-sohaib-riaz/",
+}
+
+export const COMPANY_LINKEDIN = "https://linkedin.com/company/RapidNexTech"
+
 export type FaqItem = {
   question: string
   answer: string
@@ -48,33 +56,42 @@ export function organizationSchema() {
       height: 512,
     },
     description: COMPANY_DESCRIPTION,
-    telephone: salesPhoneE164,
     email: salesEmail,
     address: {
       "@type": "PostalAddress",
       ...ukAddress,
     },
+    founder: {
+      "@type": "Person",
+      name: FOUNDER.name,
+      jobTitle: "Founder",
+      url: FOUNDER.linkedin,
+      sameAs: [FOUNDER.linkedin],
+    },
+    // Phone numbers are for calls only. WhatsApp on the +1 number is the AI demo clinic, so it is not
+    // listed as a WhatsApp contact anywhere in the structured data.
     contactPoint: [
       {
         "@type": "ContactPoint",
         telephone: salesPhoneE164,
         email: salesEmail,
         contactType: "sales",
-        availableLanguage: ["English"],
-        areaServed: ["US"],
+        availableLanguage: "English",
+        areaServed: "US",
       },
       {
         "@type": "ContactPoint",
         telephone: siteConfig.ukPhone.e164,
         email: salesEmail,
-        contactType: "customer service",
-        availableLanguage: ["English"],
-        areaServed: ["UK"],
+        contactType: "sales",
+        availableLanguage: "English",
+        areaServed: "GB",
       },
     ],
     sameAs: [
+      COMPANY_LINKEDIN,
+      FOUNDER.linkedin,
       "https://github.com/RapidNexTech",
-      "https://linkedin.com/company/RapidNexTech",
       "https://twitter.com/RapidNexTech",
     ],
     serviceType: [

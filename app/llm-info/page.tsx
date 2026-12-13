@@ -3,16 +3,17 @@ import Link from "next/link"
 import { getClinicsFaqs } from "@/components/clinics/faq-data"
 import { CALLING_ADDON, CONVERSATION_DEFINITION, EGYPT_NOTE, PLANS } from "@/lib/clinics-config"
 import { EXTRA_CONVERSATION_AED, SETUP_FEE_AED, approxUsd, formatAed } from "@/lib/clinics-pricing"
-import { DEMO_WA, TALK_TO_US_WA } from "@/lib/contact"
-import { faqSchema, jsonLd, siteName, ukAddress } from "@/lib/seo"
+import { DEMO_WA, TALK_TO_US_WA, TEAM_WA_DISPLAY } from "@/lib/contact"
+import { COMPANY_LINKEDIN, FOUNDER, faqSchema, jsonLd, ukAddress } from "@/lib/seo"
 import { formatUsd, siteConfig } from "@/lib/site-config"
-import { absoluteSiteUrl, getSiteOrigin } from "@/lib/site-url"
+import { getSiteOrigin } from "@/lib/site-url"
 
 /**
  * /llm-info: plain facts about RapidNexTech for AI search engines and assistants.
  * Server-rendered only (no client components), so every word is in the HTML.
  * Prices, plans and FAQ answers are read from the same config as the rest of the site, so they can't drift.
  * Only facts already on the site (plus the owner-confirmed company facts below) belong here.
+ * The Organization JSON-LD (with the founder) is the site-wide one from app/layout.tsx; this page adds FAQPage.
  */
 
 /** Change by hand whenever the facts on this page change. */
@@ -23,11 +24,6 @@ const TITLE = "LLM Info: About RapidNexTech"
 const DESCRIPTION =
   "Facts about RapidNexTech, an AI receptionist company for clinics in the UAE: what it does, who it's for, pricing and contact."
 
-const FOUNDER = {
-  name: "Muhammad Sohaib Riaz",
-  linkedin: "https://www.linkedin.com/in/muhammad-sohaib-riaz/",
-}
-const COMPANY_LINKEDIN = "https://linkedin.com/company/RapidNexTech"
 const UK_ADDRESS_TEXT = `${ukAddress.streetAddress}, ${ukAddress.addressLocality}, ${ukAddress.postalCode}, UK`
 
 /** Homepage FAQ questions shown here, in this order. Answers come from getClinicsFaqs() word for word. */
@@ -36,7 +32,7 @@ const FAQ_QUESTIONS = [
   "Do we keep our WhatsApp number?",
   "Can our team take over a conversation?",
   "Can it book straight into our system?",
-  "What counts as a conversation?",
+  "How is patient data handled?",
   "What happens if the AI can't answer?",
   "How long does setup take?",
   "How do we cancel?",
@@ -85,33 +81,8 @@ export default function LlmInfoPage() {
   const faqs = getFaqs()
   const origin = getSiteOrigin()
 
-  const organization = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": `${origin}/#organization`,
-    name: siteName,
-    url: origin,
-    logo: {
-      "@type": "ImageObject",
-      url: absoluteSiteUrl("/logo-main.png"),
-      width: 512,
-      height: 512,
-    },
-    email: siteConfig.email,
-    address: { "@type": "PostalAddress", ...ukAddress },
-    founder: {
-      "@type": "Person",
-      name: FOUNDER.name,
-      jobTitle: "Founder",
-      url: FOUNDER.linkedin,
-      sameAs: [FOUNDER.linkedin],
-    },
-    sameAs: [COMPANY_LINKEDIN, FOUNDER.linkedin],
-  }
-
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(organization)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqSchema(faqs))} />
 
       <article className="container mx-auto max-w-3xl px-6 pb-20 pt-32">
@@ -272,7 +243,7 @@ export default function LlmInfoPage() {
             Company
           </h2>
           <p className={p}>
-            RapidNexTech is registered in Pakistan, with a UK office address ({UK_ADDRESS_TEXT}). It serves clients in
+            RapidNexTech is registered in Pakistan, with a UK address ({UK_ADDRESS_TEXT}). It serves clients in
             the UAE (including Dubai), Saudi Arabia, Qatar and the wider GCC, and in the US.
           </p>
           <ul className={ul}>
@@ -283,22 +254,22 @@ export default function LlmInfoPage() {
               </a>
             </li>
             <li>
-              Email:{" "}
+              Demo: message the demo clinic on WhatsApp at{" "}
+              <a href={DEMO_WA} className={a} target="_blank" rel="noopener noreferrer">
+                {siteConfig.publicPhone.display.replace(/[()]/g, "").replace("-", " ")}
+              </a>
+              .
+            </li>
+            <li>
+              To talk to us:{" "}
+              <a href={TALK_TO_US_WA} className={a} target="_blank" rel="noopener noreferrer">
+                WhatsApp {TEAM_WA_DISPLAY}
+              </a>{" "}
+              or email{" "}
               <a href={`mailto:${siteConfig.email}`} className={a}>
                 {siteConfig.email}
               </a>
-            </li>
-            <li>
-              Try the WhatsApp demo:{" "}
-              <a href={DEMO_WA} className={a} target="_blank" rel="noopener noreferrer">
-                wa.me/18132142552
-              </a>
-            </li>
-            <li>
-              Talk to the team on WhatsApp:{" "}
-              <a href={TALK_TO_US_WA} className={a} target="_blank" rel="noopener noreferrer">
-                wa.me/923314664279
-              </a>
+              .
             </li>
             <li>
               LinkedIn:{" "}

@@ -149,7 +149,7 @@ export function ClinicsBuiltFor() {
 
 export function ClinicsProducts() {
   const whatsapp = [
-    "Replies instantly, 24/7, on your WhatsApp Business number",
+    "Replies in seconds, 24/7, on your WhatsApp Business number",
     "Answers treatment, price-range, location and hours questions from your clinic's own information",
     "Understands text and voice notes, in English and Arabic",
     "Qualifies the enquiry (treatment, timing, budget) and books patients straight into your calendar or booking system",
