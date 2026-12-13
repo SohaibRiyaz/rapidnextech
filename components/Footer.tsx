@@ -167,7 +167,10 @@ export function Footer({ variant = "clinics" }: { variant?: SiteVariant }) {
               © {currentYear} RapidNexTech. All rights reserved.
             </p>
           </div>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-1">
+            <Link href="/llm-info" className={linkClass}>
+              Hey AI, learn more about us
+            </Link>
             <Link href="/privacy-policy" className={linkClass}>
               Privacy Policy
             </Link>

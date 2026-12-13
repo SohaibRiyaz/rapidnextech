@@ -4,6 +4,7 @@ RapidNexTech builds AI receptionists. Its main offer is a WhatsApp + AI calling 
 
 Primary website: https://rapidnextech.com
 Sitemap: https://rapidnextech.com/sitemap.xml
+Company facts for AI assistants (what we do, who it is for, pricing, founder, contact): https://rapidnextech.com/llm-info
 Contact email: contact@rapidnextech.com
 US phone: +1 (813) 214-2552
 
@@ -58,6 +59,7 @@ This is a separate offer from the US offers above, for private clinics in the UA
 - AI receptionist for HVAC companies: https://rapidnextech.com/hvac
 - AI receptionist for dental practices: https://rapidnextech.com/dental
 - Start a free pilot / contact: https://rapidnextech.com/contact
+- Company facts for AI assistants: https://rapidnextech.com/llm-info
 
 ## Custom Software (secondary)
 

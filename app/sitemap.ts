@@ -84,6 +84,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     },
     {
+      url: absoluteSiteUrl("/llm-info"),
+      lastModified: currentDate,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
       url: absoluteSiteUrl("/contact"),
       lastModified: currentDate,
       changeFrequency: "monthly",

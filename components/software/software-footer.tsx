@@ -98,7 +98,8 @@ export function SoftwareFooter() {
           <div className="flex flex-col items-center gap-2 md:flex-row md:gap-6">
             <p className="text-sm theme-text opacity-70">© {year} RapidNexTech. All rights reserved.</p>
           </div>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-1">
+            <Link href="/llm-info" className={linkClass}>Hey AI, learn more about us</Link>
             <Link href="/privacy-policy" className={linkClass}>Privacy Policy</Link>
             <Link href="/terms-of-service" className={linkClass}>Terms of Service</Link>
           </div>
