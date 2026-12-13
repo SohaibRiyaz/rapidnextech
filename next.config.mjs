@@ -35,6 +35,8 @@ const nextConfig = {
       // Short links for the birthday page. Temporary (307) on purpose: they can be removed later.
       { source: "/treat-pending/hammad", destination: "/birthday/hammad", permanent: false },
       { source: "/hbd/hammad", destination: "/birthday/hammad", permanent: false },
+      { source: "/hbd/sohail", destination: "/birthday/sohail-riaz", permanent: false },
+      { source: "/rishta/sohail", destination: "/birthday/sohail-riaz", permanent: false },
       // The clinics page is now the homepage. Old outreach links use /clinics: permanent (308), and
       // Next.js keeps the query string, so UTM tags survive (/clinics?utm_source=x → /?utm_source=x).
       { source: "/clinics", destination: "/", permanent: true },
