@@ -2,16 +2,22 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { birthdays, getBirthday } from "@/content/birthdays"
 import { BirthdayExperience } from "@/components/birthday/experience"
+import { sohailRiaz } from "@/content/birthdays/sohail-riaz"
+import { RishtaExperience } from "@/components/birthday/rishta/experience"
+
+// Pages with their own theme (not the incoming-call theme). Each has its own content type and experience.
+const themed = [sohailRiaz]
+const getThemed = (slug: string) => themed.find((t) => t.slug === slug)
 
 // Only slugs with a content file exist; anything else is a 404.
 export const dynamicParams = false
 
 export function generateStaticParams() {
-  return birthdays.map((b) => ({ slug: b.slug }))
+  return [...birthdays, ...themed].map((b) => ({ slug: b.slug }))
 }
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const b = getBirthday(params.slug)
+  const b = getBirthday(params.slug) ?? getThemed(params.slug)
   if (!b) return {}
   return {
     title: { absolute: b.share.title },
@@ -43,6 +49,8 @@ export const viewport = {
 }
 
 export default function BirthdayPage({ params }: { params: { slug: string } }) {
+  const t = getThemed(params.slug)
+  if (t?.theme === "rishta-aunty") return <RishtaExperience data={t} />
   const b = getBirthday(params.slug)
   if (!b) notFound()
   return <BirthdayExperience data={b} />
