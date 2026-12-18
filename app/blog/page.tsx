@@ -2,6 +2,8 @@ import type { Metadata } from "next"
 import Script from "next/script"
 import BlogClient from "./BlogClient"
 import { BlogCMS } from "@/lib/supabase-cms"
+import { fileArticlesAsPosts } from "@/lib/blog-files"
+import { mergePosts } from "@/lib/merge-posts"
 
 export const metadata: Metadata = {
   title: { absolute: "Blog: AI Receptionists, Automation & Software | RapidNexTech" },
@@ -45,11 +47,12 @@ export default async function BlogPage() {
 
   // Server-side fetch so the blog index is prerendered with content,
   // avoiding an extra Supabase round trip in the browser.
-  const posts = await BlogCMS.getPublishedBlogPosts()
+  const filePosts = fileArticlesAsPosts()
+  const posts = mergePosts(filePosts, await BlogCMS.getPublishedBlogPosts())
 
   return (
     <>
-      <BlogClient initialPosts={posts} />
+      <BlogClient initialPosts={posts} filePosts={filePosts} />
       <Script
         id="blog-jsonld"
         type="application/ld+json"

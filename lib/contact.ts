@@ -26,3 +26,8 @@ export function talkToUsWa(plan?: string) {
 
 /** The general "Talk to us" link (no plan). */
 export const TALK_TO_US_WA = talkToUsWa()
+
+/** Blog article buttons: the demo clinic, and a demo request to Sohaib (+971 52 203 5130). */
+export const BLOG_DEMO_WA = "https://wa.me/18132142552"
+export const BLOG_REQUEST_DEMO_WA =
+  "https://wa.me/971522035130?text=Hi%20Sohaib%2C%20I%27d%20like%20a%20demo%20of%20the%20WhatsApp%20assistant%20for%20my%20clinic"

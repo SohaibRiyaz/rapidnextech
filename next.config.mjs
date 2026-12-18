@@ -15,6 +15,11 @@ const nextConfig = {
   experimental: {
     missingSuspenseWithCSRBailout: false,
     webpackBuildWorker: true,
+    // These read content/blog/*.md at request time, so the files must ship with the server functions.
+    outputFileTracingIncludes: {
+      "/sitemap.xml": ["./content/blog/**/*"],
+      "/blog/**": ["./content/blog/**/*"],
+    },
   },
 
   // Use static export only when explicitly requested via NEXT_OUTPUT=export
