@@ -4,6 +4,7 @@ import Link from "next/link"
 import { motion, useScroll, useTransform } from "framer-motion"
 import type { BlogPost } from "@/lib/supabase-cms"
 import Image from "next/image"
+import { mergePosts } from "@/lib/merge-posts"
 import { formatDate } from "@/lib/utils"
 import { ArrowUpRight, Calendar, User, Tag, Clock } from "lucide-react"
 import { useEffect, useState, useRef } from "react"
@@ -25,9 +26,11 @@ const staggerContainer = {
 
 interface BlogClientProps {
   initialPosts?: BlogPost[]
+  /** Articles kept in the repo (content/blog). Merged into the client-side refetch below. */
+  filePosts?: BlogPost[]
 }
 
-export default function BlogClient({ initialPosts }: BlogClientProps) {
+export default function BlogClient({ initialPosts, filePosts = [] }: BlogClientProps) {
   const [posts, setPosts] = useState<BlogPost[]>(initialPosts || [])
   const [loading, setLoading] = useState(!initialPosts || initialPosts.length === 0)
   const containerRef = useRef(null)
@@ -47,7 +50,7 @@ export default function BlogClient({ initialPosts }: BlogClientProps) {
       try {
         const { BlogCMS } = await import("@/lib/supabase-cms")
         const data = await BlogCMS.getPublishedBlogPosts()
-        setPosts(data)
+        setPosts(mergePosts(filePosts, data))
       } catch (error) {
         console.error("Failed to load blog posts", error)
         // Keep initialPosts as fallback
@@ -57,6 +60,8 @@ export default function BlogClient({ initialPosts }: BlogClientProps) {
     }
 
     loadPosts()
+    // filePosts comes from the server render and never changes on the client.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   if (loading) {
@@ -119,7 +124,7 @@ export default function BlogClient({ initialPosts }: BlogClientProps) {
               transition={{ duration: 0.7 }}
             >
               <Link href={`/blog/${featuredPost.slug}`} className="group block">
-                <div className="relative w-full overflow-hidden rounded-[2.5rem] bg-gray-900 aspect-[4/3] md:aspect-[21/9] shadow-2xl transition-all duration-500 hover:shadow-primary/20 hover:scale-[1.01]">
+                <div className="relative w-full overflow-hidden rounded-[2.5rem] bg-gray-900 aspect-[3/4] sm:aspect-[4/3] md:aspect-[21/9] shadow-2xl transition-all duration-500 hover:shadow-primary/20 hover:scale-[1.01]">
                   {/* Image Background */}
                   <div className="absolute inset-0">
                     <Image
@@ -149,7 +154,7 @@ export default function BlogClient({ initialPosts }: BlogClientProps) {
                     </motion.div>
 
                     <motion.h2
-                      className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight max-w-5xl group-hover:text-primary transition-colors duration-300"
+                      className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight max-w-5xl group-hover:text-primary transition-colors duration-300"
                       initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.3 }}

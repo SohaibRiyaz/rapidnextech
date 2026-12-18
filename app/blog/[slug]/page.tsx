@@ -9,6 +9,8 @@ import { ArrowLeft } from "lucide-react"
 import { slugify } from "@/lib/utils"
 import { absoluteSiteUrl } from "@/lib/site-url"
 import { breadcrumbSchema, faqSchema } from "@/lib/seo"
+import { getFileArticle, getFileArticles } from "@/lib/blog-files"
+import { FileArticle, fileArticleMetadata } from "@/components/blog/file-article"
 
 type Props = {
   params: { slug: string }
@@ -19,13 +21,19 @@ export const dynamicParams = true // Allow visiting newly created posts without 
 // Generate static params for all published blog posts
 export async function generateStaticParams() {
   const posts = await BlogCMS.getPublishedBlogPosts()
-  return posts.map((post) => ({
-    slug: slugify(post.slug || post.title),
-  }))
+  return [
+    ...getFileArticles().map((article) => ({ slug: article.slug })),
+    ...posts.map((post) => ({
+      slug: slugify(post.slug || post.title),
+    })),
+  ]
 }
 
 // Update the metadata function
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const article = getFileArticle(params.slug)
+  if (article) return fileArticleMetadata(article)
+
   const post = await BlogCMS.getBlogPostBySlug(params.slug)
 
   if (!post) {
@@ -121,6 +129,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 import BlogPostClient from "./BlogPostClient"
 
 export default async function BlogPostPage({ params }: Props) {
+  // Articles in content/blog have their own layout; everything else comes from Supabase as before.
+  const article = getFileArticle(params.slug)
+  if (article) return <FileArticle article={article} />
+
   const post = await BlogCMS.getBlogPostBySlug(params.slug)
 
   if (!post) {

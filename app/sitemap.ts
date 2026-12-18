@@ -3,6 +3,7 @@ import { industrySolutions, servicesData } from "@/lib/services-data"
 import { slugify } from "@/lib/utils"
 import { absoluteSiteUrl, getSiteOrigin } from "@/lib/site-url"
 import { unstable_noStore } from "next/cache"
+import { getFileArticles } from "@/lib/blog-files"
 import { INDUSTRIES_HUB_PATH, START_PROJECT_PATH, indexableIndustries, industryPath } from "@/lib/industries"
 
 function blogPostPath(post: { slug?: string | null; title?: string }): string | null {
@@ -109,6 +110,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ]
 
+  // Articles kept in the repo (content/blog).
+  const fileArticlePages: MetadataRoute.Sitemap = getFileArticles().map((article) => ({
+    url: absoluteSiteUrl(`/blog/${article.slug}`),
+    lastModified: article.date,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }))
+
   let blogPages: MetadataRoute.Sitemap = []
   let portfolioPages: MetadataRoute.Sitemap = []
 
@@ -194,6 +203,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...solutionPages,
     ...hvacPage,
     ...industryPages,
+    ...fileArticlePages,
     ...blogPages,
     ...portfolioPages,
   ])
