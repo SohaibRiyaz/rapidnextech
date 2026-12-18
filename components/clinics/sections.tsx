@@ -27,8 +27,9 @@ import {
   Undo2,
   type LucideIcon,
 } from "lucide-react"
+import Link from "next/link"
 import { SectionHeading } from "@/components/dental/section-heading"
-import { card, primaryCta, secondaryCta, sectionAnchor, sectionY } from "@/components/dental/styles"
+import { card, primaryCta, secondaryCta, sectionAnchor, sectionY, textLink } from "@/components/dental/styles"
 import {
   CALLING_ADDON,
   COEXISTENCE_ENABLED,
@@ -104,6 +105,11 @@ export function ClinicsProblem() {
             </div>
           ))}
         </div>
+        <p className="mt-8 text-center">
+          <Link href="/blog/whatsapp-checklist-for-clinics" className={textLink}>
+            5 checks for your clinic&apos;s WhatsApp you can do tonight <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </Link>
+        </p>
       </div>
     </section>
   )

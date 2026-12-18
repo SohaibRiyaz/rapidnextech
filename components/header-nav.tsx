@@ -52,6 +52,9 @@ export function HeaderNav({ variant = "clinics" }: { variant?: SiteVariant }) {
                             {item.name}
                         </TopLink>
                     ))}
+                    <TopLink href="/blog" className="px-2.5 xl:px-3">
+                        Blog
+                    </TopLink>
                     <TopLink href="/hvac" className="px-2.5 text-xs font-medium text-muted-foreground xl:px-3">
                         For US HVAC
                     </TopLink>
