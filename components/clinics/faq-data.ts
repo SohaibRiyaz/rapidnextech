@@ -27,7 +27,7 @@ export function getClinicsFaqs(): FaqItem[] {
     {
       question: "Can it book straight into our calendar or system?",
       answer:
-        "Yes. There are two booking modes, and your front desk stays in control of both. In request mode, the assistant collects the patient's details and your front desk confirms; this is the default during the pilot. With direct booking, the assistant books straight into your Google Calendar or booking system; this is available after the pilot.",
+        "Yes. During the pilot, the assistant collects the patient's details and your front desk confirms each booking, so we don't need access to your systems. After the pilot, it can book straight into your clinic's calendar or booking system. Your front desk stays in control either way.",
     },
     {
       question: "What happens with medical or urgent questions?",

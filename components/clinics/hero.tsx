@@ -32,7 +32,7 @@ export function ClinicsHero() {
           <div className="motion-safe:animate-fade-in-up [grid-area:text]">
             <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-1.5 text-sm font-semibold text-primary short:mb-3">
               <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-              WhatsApp AI receptionist for clinics in Dubai, the UAE, Saudi Arabia, Qatar &amp; Egypt
+              WhatsApp AI receptionist for clinics in Dubai, the UAE, Saudi Arabia &amp; Qatar
             </p>
 
             <h1
