@@ -9,7 +9,8 @@ import { ArrowLeft } from "lucide-react"
 import { slugify } from "@/lib/utils"
 import { absoluteSiteUrl } from "@/lib/site-url"
 import { breadcrumbSchema, faqSchema } from "@/lib/seo"
-import { getFileArticle, getFileArticles } from "@/lib/blog-files"
+import { fileArticlesAsPosts, getFileArticle } from "@/lib/blog-files"
+import { mergePosts } from "@/lib/merge-posts"
 import { FileArticle, fileArticleMetadata } from "@/components/blog/file-article"
 
 type Props = {
@@ -20,13 +21,10 @@ export const dynamicParams = true // Allow visiting newly created posts without 
 
 // Generate static params for all published blog posts
 export async function generateStaticParams() {
-  const posts = await BlogCMS.getPublishedBlogPosts()
-  return [
-    ...getFileArticles().map((article) => ({ slug: article.slug })),
-    ...posts.map((post) => ({
-      slug: slugify(post.slug || post.title),
-    })),
-  ]
+  const posts = mergePosts(fileArticlesAsPosts(), await BlogCMS.getPublishedBlogPosts())
+  return posts.map((post) => ({
+    slug: slugify(post.slug || post.title),
+  }))
 }
 
 // Update the metadata function
@@ -153,7 +151,11 @@ export default async function BlogPostPage({ params }: Props) {
   const fullUrl = absoluteSiteUrl(`/blog/${params.slug}`)
 
   // Fetch related posts (optimized to fetch only metadata)
-  const relatedPosts = await BlogCMS.getRelatedBlogPosts(post.id, 3)
+  // Only posts that are still live, with the rewritten version where there is one.
+  const relatedPosts = mergePosts(
+    [],
+    (await BlogCMS.getRelatedBlogPosts(post.id, 100)).filter((p) => !getFileArticle(p.slug)),
+  ).slice(0, 3)
 
   return (
     <>

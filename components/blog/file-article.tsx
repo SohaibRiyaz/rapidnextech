@@ -32,6 +32,7 @@ export function fileArticleMetadata(a: Article): Metadata {
       siteName,
       type: "article",
       publishedTime: a.date,
+      ...(a.updated ? { modifiedTime: a.updated } : {}),
       authors: [a.author],
       tags: a.tags,
       images: [ogImage(a)],
@@ -51,6 +52,13 @@ const components: ComponentProps<typeof ReactMarkdown>["components"] = {
   blockquote: ({ children }) => (
     <blockquote className="my-6 rounded-r-2xl border-l-4 border-primary bg-primary/5 px-5 pb-1 pt-5 md:px-6">{children}</blockquote>
   ),
+  table: ({ children }) => (
+    <div className="my-6 overflow-x-auto rounded-2xl border border-border" tabIndex={0} role="region" aria-label="Table">
+      <table className="w-full text-left text-sm text-foreground/85 sm:text-base">{children}</table>
+    </div>
+  ),
+  th: ({ children }) => <th className="bg-muted/60 px-3 py-3 align-top sm:px-4 font-semibold text-foreground">{children}</th>,
+  td: ({ children }) => <td className="border-t border-border px-3 py-3 align-top sm:px-4">{children}</td>,
   a: ({ href = "", children }) => (
     <Link href={href} className="font-medium text-primary underline underline-offset-4 hover:no-underline">
       {children}
@@ -75,6 +83,7 @@ export function FileArticle({ article: a }: { article: Article }) {
             description: a.description,
             image: absoluteSiteUrl(`/blog/${a.slug}.jpg`),
             datePublished: a.date,
+            ...(a.updated ? { dateModified: a.updated } : {}),
             author: { "@type": "Person", name: a.author, jobTitle: "Founder", url: FOUNDER.linkedin },
             publisher: { "@id": `${getSiteOrigin()}/#organization` },
             mainEntityOfPage: { "@type": "WebPage", "@id": url },
@@ -99,7 +108,8 @@ export function FileArticle({ article: a }: { article: Article }) {
             {a.title}
           </h1>
           <p className="mt-5 text-sm text-muted-foreground">
-            By {a.author} <span aria-hidden="true">·</span> <time dateTime={a.date}>{dateText(a.date)}</time>{" "}
+            By {a.author} <span aria-hidden="true">·</span> {a.updated ? "Updated " : null}
+            <time dateTime={a.updated || a.date}>{dateText(a.updated || a.date)}</time>{" "}
             <span aria-hidden="true">·</span> {a.readingTime} min read
           </p>
         </header>

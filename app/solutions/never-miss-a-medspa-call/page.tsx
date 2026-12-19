@@ -92,10 +92,10 @@ function MedSpaRelatedContent() {
           <Link href="/" className="rounded-xl border border-[var(--medspa-border)] p-4 text-sm text-[var(--medspa-text-secondary)] hover:border-[var(--medspa-accent-gold)] hover:text-[var(--medspa-accent-gold)]">
             WhatsApp and DM automation for aesthetic clinics
           </Link>
-          <Link href="/blog/ai-receptionist-medical-spa" className="rounded-xl border border-[var(--medspa-border)] p-4 text-sm text-[var(--medspa-text-secondary)] hover:border-[var(--medspa-accent-gold)] hover:text-[var(--medspa-accent-gold)]">
+          <Link href="/blog/what-a-clinic-ai-receptionist-should-never-do" className="rounded-xl border border-[var(--medspa-border)] p-4 text-sm text-[var(--medspa-text-secondary)] hover:border-[var(--medspa-accent-gold)] hover:text-[var(--medspa-accent-gold)]">
             AI receptionist for medical spas
           </Link>
-          <Link href="/blog/reduce-no-shows-aesthetic-clinic" className="rounded-xl border border-[var(--medspa-border)] p-4 text-sm text-[var(--medspa-text-secondary)] hover:border-[var(--medspa-accent-gold)] hover:text-[var(--medspa-accent-gold)]">
+          <Link href="/blog/reduce-clinic-no-shows-with-automated-reminders" className="rounded-xl border border-[var(--medspa-border)] p-4 text-sm text-[var(--medspa-text-secondary)] hover:border-[var(--medspa-accent-gold)] hover:text-[var(--medspa-accent-gold)]">
             Reduce no-shows at aesthetic clinics
           </Link>
         </div>
