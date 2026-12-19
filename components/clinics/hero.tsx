@@ -32,7 +32,7 @@ export function ClinicsHero() {
           <div className="motion-safe:animate-fade-in-up [grid-area:text]">
             <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-1.5 text-sm font-semibold text-primary short:mb-3">
               <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-              AI receptionist for clinics in the UAE, Saudi Arabia, Qatar &amp; Egypt
+              WhatsApp AI receptionist for clinics in Dubai, the UAE, Saudi Arabia, Qatar &amp; Egypt
             </p>
 
             <h1
@@ -46,8 +46,8 @@ export function ClinicsHero() {
             </h1>
 
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl short:mt-3">
-              Replies to patients on WhatsApp (including voice notes) and answers your calls in Arabic and English, 24/7,
-              and books them straight into your calendar.
+              Replies to patients on WhatsApp (including voice notes) and answers your calls in Arabic and English, 24/7.
+              Bookings start in seconds, and your front desk stays in control.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap short:mt-4">

@@ -17,7 +17,7 @@ import { getSiteOrigin } from "@/lib/site-url"
  */
 
 /** Change by hand whenever the facts on this page change. */
-const LAST_UPDATED = "2026-12-13"
+const LAST_UPDATED = "2026-12-20"
 
 const PATH = "/llm-info"
 const TITLE = "LLM Info: About RapidNexTech"
@@ -28,10 +28,11 @@ const UK_ADDRESS_TEXT = `${ukAddress.streetAddress}, ${ukAddress.addressLocality
 
 /** Homepage FAQ questions shown here, in this order. Answers come from getClinicsFaqs() word for word. */
 const FAQ_QUESTIONS = [
-  "Does it understand Arabic and voice notes?",
-  "Do we keep our WhatsApp number?",
-  "Can our team take over a conversation?",
-  "Can it book straight into our system?",
+  "Does it work on our existing WhatsApp number?",
+  "Does it reply in Arabic as well as English?",
+  "Can our staff see the chats and take over?",
+  "Can it book straight into our calendar or system?",
+  "What happens with medical or urgent questions?",
   "How is patient data handled?",
   "What happens if the AI can't answer?",
   "How long does setup take?",
@@ -107,8 +108,7 @@ export default function LlmInfoPage() {
             RapidNexTech is an AI receptionist company. Its main product is a WhatsApp AI receptionist for clinics in
             the UAE (including Dubai), Saudi Arabia (KSA) and Qatar: aesthetic, dermatology and dental clinics. It
             replies to patients in seconds, 24/7, in Arabic and English, and understands voice notes. It answers from
-            the clinic&apos;s own treatments and prices, books patients into the clinic&apos;s calendar or booking
-            system, follows up with patients who go quiet, alerts the team to urgent messages, and lets staff take over
+            the clinic&apos;s own treatments and prices, starts bookings in request mode or direct booking, follows up with patients who go quiet, alerts the team to urgent messages, and lets staff take over
             any chat. AI phone answering is available as an optional add-on. RapidNexTech&apos;s second product is an
             AI phone receptionist for US home-service companies (HVAC), also offered to US dental practices.
           </p>
@@ -157,10 +157,19 @@ export default function LlmInfoPage() {
               it with the clinic&apos;s team before it goes live.
             </li>
             <li>
-              During the free pilot, the front desk confirms each booking request, so no access to the clinic&apos;s
-              systems is needed.
+              Bookings start in seconds, 24/7, and the clinic&apos;s front desk stays in control. There are two booking
+              modes:
+              <ul className="mt-2 list-disc space-y-2 pl-6">
+                <li>
+                  Request mode: the assistant collects the patient&apos;s details and the front desk confirms. This is the
+                  default during the pilot, and no access to the clinic&apos;s systems is needed.
+                </li>
+                <li>
+                  Direct booking: the assistant books straight into the clinic&apos;s Google Calendar or booking system.
+                  Available after the pilot.
+                </li>
+              </ul>
             </li>
-            <li>When the clinic goes live, it books patients directly into the clinic&apos;s calendar or booking system.</li>
             <li>Staff can take over any conversation and hand it back to the AI with one tap.</li>
             <li>
               Optional AI phone answering: missed calls are forwarded to a local number and answered by the AI. The

@@ -31,6 +31,8 @@ import Link from "next/link"
 import { SectionHeading } from "@/components/dental/section-heading"
 import { card, primaryCta, secondaryCta, sectionAnchor, sectionY, textLink } from "@/components/dental/styles"
 import {
+  BOOKING_LEAD,
+  BOOKING_MODES,
   CALLING_ADDON,
   COEXISTENCE_ENABLED,
   LANGUAGES_NOTE,
@@ -132,7 +134,7 @@ export function ClinicsBuiltFor() {
         <SectionHeading
           id="built-for-title"
           eyebrow="Built for"
-          title="Private clinics in the Gulf and Egypt"
+          title="Private clinics in Dubai, the wider Gulf and Egypt"
           intro="For owners, medical directors and practice managers who want every enquiry answered."
         />
         <ul className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -158,14 +160,14 @@ export function ClinicsProducts() {
     "Replies in seconds, 24/7, on your WhatsApp Business number",
     "Answers treatment, price-range, location and hours questions from your clinic's own information",
     "Understands text and voice notes, in English and Arabic",
-    "Qualifies the enquiry (treatment, timing, budget) and books patients straight into your calendar or booking system",
+    "Qualifies the enquiry (treatment, timing, budget) and starts the booking, in request mode or direct booking",
     "Follows up with enquiries that went quiet",
     "Escalates urgent or sensitive cases to a person",
   ]
   const calling = [
     "Answers missed calls: busy lines, after hours, Fridays and weekends",
     "Runs on a local number your clinic forwards to; you keep your existing number",
-    "Answers common questions and books patients straight into your calendar or booking system",
+    "Answers common questions and starts the booking, in request mode or direct booking",
     "Sends your team a summary after every call",
   ]
   return (
@@ -259,6 +261,28 @@ export function ClinicsControl() {
             </div>
           ))}
         </div>
+        <div className={`${card} mx-auto mt-6 max-w-6xl p-6 md:p-8`}>
+          <div className="flex items-start gap-4">
+            <span className="hidden sm:block">
+              <IconBadge icon={CalendarCheck} />
+            </span>
+            <div>
+              <h3 className="text-lg font-semibold">Two ways to take bookings</h3>
+              <p className="mt-1 leading-relaxed text-muted-foreground">{BOOKING_LEAD}</p>
+            </div>
+          </div>
+          <dl className="mt-6 grid gap-6 border-t border-border pt-6 md:grid-cols-2">
+            {BOOKING_MODES.map((mode) => (
+              <div key={mode.name}>
+                <dt className="flex flex-wrap items-center gap-x-3 gap-y-1 font-semibold">
+                  {mode.name}
+                  <span className="rounded-full bg-primary/10 px-3 py-0.5 text-xs font-semibold text-primary">{mode.when}</span>
+                </dt>
+                <dd className="mt-2 leading-relaxed text-muted-foreground">{mode.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </section>
   )
@@ -320,7 +344,7 @@ export function ClinicsHandles() {
     { icon: Clock, text: "Opening hours, Fridays and holidays" },
     { icon: Mic, text: "Voice notes in Arabic and English" },
     { icon: Languages, text: "Patients switching between Arabic and English" },
-    { icon: CalendarCheck, text: "Bookings straight into your calendar or booking system" },
+    { icon: CalendarCheck, text: "Bookings, by request or straight into your calendar" },
     { icon: BellRing, text: "Follow-ups for enquiries that went quiet" },
     { icon: Siren, text: "Urgent or sensitive cases escalated to staff" },
     { icon: PhoneMissed, text: "Missed calls, with the calling add-on" },

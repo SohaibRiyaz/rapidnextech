@@ -8,26 +8,36 @@ import type { FaqItem } from "@/lib/seo"
 export function getClinicsFaqs(): FaqItem[] {
   return [
     {
-      question: "Does it understand Arabic and voice notes?",
-      answer:
-        "Yes. It understands text and voice notes in English and Arabic, and replies in the patient's language. The Arabic is fine-tuned with your team during setup so it sounds right for your clinic and your patients.",
-    },
-    {
-      question: "Do we keep our WhatsApp number?",
+      question: "Does it work on our existing WhatsApp number?",
       answer: COEXISTENCE_ENABLED
         ? "Yes. It runs on your clinic's existing WhatsApp Business number, so patients message the number they already know. Your staff can keep using the WhatsApp Business app on their phones and reply from there whenever they want."
         : "Yes. It runs on your clinic's existing WhatsApp Business number, so patients message the number they already know.",
     },
     {
-      question: "Can our team take over a conversation?",
-      answer: COEXISTENCE_ENABLED
-        ? "Yes. Your staff can take over any conversation from the dashboard, or straight from the WhatsApp Business app on their phone, and hand it back to the AI with one tap."
-        : "Yes. Your staff can take over any conversation from the dashboard and hand it back to the AI with one tap.",
+      question: "Does it reply in Arabic as well as English?",
+      answer:
+        "Yes. It understands text and voice notes in English and Arabic, and replies in the patient's language. The Arabic is fine-tuned with your team during setup so it sounds right for your clinic and your patients.",
     },
     {
-      question: "Can it book straight into our system?",
+      question: "Can our staff see the chats and take over?",
+      answer: COEXISTENCE_ENABLED
+        ? "Yes. Your staff see every chat in one dashboard. They can take over any conversation there, or straight from the WhatsApp Business app on their phone, and hand it back to the AI with one tap."
+        : "Yes. Your staff see every chat in one dashboard. They can take over any conversation there and hand it back to the AI with one tap.",
+    },
+    {
+      question: "Can it book straight into our calendar or system?",
       answer:
-        "Yes. When you go live we connect it to your calendar or booking system. During the 14-day pilot it sends each booking request to your team to confirm, so no system access is needed.",
+        "Yes. There are two booking modes, and your front desk stays in control of both. In request mode, the assistant collects the patient's details and your front desk confirms; this is the default during the pilot. With direct booking, the assistant books straight into your Google Calendar or booking system; this is available after the pilot.",
+    },
+    {
+      question: "What happens with medical or urgent questions?",
+      answer:
+        "They go to your clinic team. The assistant never diagnoses or gives medical advice. It tells the patient that a team member will follow up and passes the conversation on. Urgent messages are escalated to your staff straight away, following the rules you set.",
+    },
+    {
+      question: "What happens if the AI can't answer?",
+      answer:
+        "It tells the patient a team member will follow up and passes the conversation to your staff.",
     },
     {
       question: "What counts as a conversation?",
@@ -41,11 +51,6 @@ export function getClinicsFaqs(): FaqItem[] {
     {
       question: "How is patient data handled?",
       answer: `${DATA_FACTS.uses} ${DATA_FACTS.noRecords} ${DATA_FACTS.aiService} ${DATA_FACTS.deletion}`,
-    },
-    {
-      question: "What happens if the AI can't answer?",
-      answer:
-        "It tells the patient a team member will follow up and passes the conversation to your staff. Urgent or sensitive cases are escalated to a person straight away, following the rules you set.",
     },
     {
       question: "How long does setup take?",

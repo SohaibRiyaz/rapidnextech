@@ -106,7 +106,7 @@ export const PLANS: ClinicPlan[] = [
       "1 WhatsApp number",
       "English + Arabic, text and voice notes",
       "Dashboard with live takeover and hand-back",
-      "Books patients straight into your calendar or booking system",
+      "Bookings 24/7: request mode or direct booking",
       "Escalation to staff",
     ],
     conversations: 500,
@@ -163,12 +163,27 @@ export const EGYPT_NOTE = "Egypt clinics can ask for local pricing."
 
 export const LANGUAGES_NOTE = "English and Arabic, fine-tuned with your team during setup."
 
-/** Direct booking (what happens once a clinic is live). */
-export const DIRECT_BOOKING = "Books patients straight into your calendar or booking system."
+/**
+ * The two booking modes. Single source for the homepage and /llm-info; public/llms.txt repeats it by hand.
+ * Present them as two ways to work, not as a limitation.
+ */
+export const BOOKING_LEAD = "A booking starts in seconds, day or night, and your front desk stays in control."
+export const BOOKING_MODES = [
+  {
+    name: "Request mode",
+    text: "The assistant collects the patient's details and your front desk confirms.",
+    when: "Default during the pilot",
+  },
+  {
+    name: "Direct booking",
+    text: "The assistant books straight into your Google Calendar or booking system.",
+    when: "Available after the pilot",
+  },
+] as const
 
 /** How booking works during the free pilot (How it works step 3, pilot box). */
 export const PILOT_BOOKING_NOTE =
-  "During the free pilot, booking requests go to your team to confirm, so we don't need access to your systems. Direct booking is connected when you go live."
+  "The pilot runs in request mode: your front desk confirms each booking, and we don't need access to your systems. Direct booking is available after the pilot."
 
 /*
  * Data handling, confirmed by the owner. Plain facts only: no regulations or certifications are named.
