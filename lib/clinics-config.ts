@@ -106,7 +106,7 @@ export const PLANS: ClinicPlan[] = [
       "1 WhatsApp number",
       "English + Arabic, text and voice notes",
       "Dashboard with live takeover and hand-back",
-      "Books patients straight into your calendar or booking system",
+      "Bookings 24/7",
       "Escalation to staff",
     ],
     conversations: 500,
@@ -163,12 +163,10 @@ export const EGYPT_NOTE = "Egypt clinics can ask for local pricing."
 
 export const LANGUAGES_NOTE = "English and Arabic, fine-tuned with your team during setup."
 
-/** Direct booking (what happens once a clinic is live). */
-export const DIRECT_BOOKING = "Books patients straight into your calendar or booking system."
-
-/** How booking works during the free pilot (How it works step 3, pilot box). */
-export const PILOT_BOOKING_NOTE =
-  "During the free pilot, booking requests go to your team to confirm, so we don't need access to your systems. Direct booking is connected when you go live."
+/** How bookings work (homepage box). /llm-info and public/llms.txt use the same wording, in the third person. */
+export const BOOKING_TITLE = "How bookings work"
+export const BOOKING_TEXT =
+  "The assistant starts every booking in seconds, day or night. During the pilot, it collects the patient's details and your front desk confirms. After the pilot, it can book straight into your clinic's calendar or booking system."
 
 /*
  * Data handling, confirmed by the owner. Plain facts only: no regulations or certifications are named.

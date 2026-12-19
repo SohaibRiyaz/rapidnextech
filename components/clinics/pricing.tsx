@@ -8,7 +8,6 @@ import {
   OVERAGE,
   PILOT,
   PLANS,
-  PILOT_BOOKING_NOTE,
   SETUP_WAIVED_NOTE,
   TRUST_LINE,
   type ClinicPlan,
@@ -161,7 +160,6 @@ export function ClinicsPricing() {
               {pilotTerms}. We set it up with your clinic&apos;s details, then you decide.{" "}
               {SETUP_WAIVED_NOTE}.
             </p>
-            <p className="mt-2 text-sm text-muted-foreground">{PILOT_BOOKING_NOTE}</p>
           </div>
           <TrackedLink
             href={TALK_TO_US_WA}

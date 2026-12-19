@@ -26,7 +26,7 @@ import { absoluteSiteUrl, getSiteOrigin } from "@/lib/site-url"
 const PATH = "/"
 const TITLE = "AI Receptionist for Clinics in Dubai, UAE, Saudi & Qatar | WhatsApp + Calls | RapidNexTech"
 const DESCRIPTION =
-  "AI receptionist for clinics in Dubai, the UAE, Saudi Arabia & Qatar. Replies on WhatsApp, voice notes too, answers calls 24/7 in Arabic and English, and books patients into your calendar."
+  "WhatsApp AI receptionist for clinics in Dubai, the UAE, KSA & Qatar. Replies 24/7 in Arabic & English, starts bookings, and your front desk stays in control."
 const OG_ALT = "RapidNexTech AI receptionist for clinics: WhatsApp replies and AI calls in English and Arabic"
 
 export const metadata: Metadata = {

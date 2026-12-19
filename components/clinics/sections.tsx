@@ -31,12 +31,13 @@ import Link from "next/link"
 import { SectionHeading } from "@/components/dental/section-heading"
 import { card, primaryCta, secondaryCta, sectionAnchor, sectionY, textLink } from "@/components/dental/styles"
 import {
+  BOOKING_TEXT,
+  BOOKING_TITLE,
   CALLING_ADDON,
   COEXISTENCE_ENABLED,
   LANGUAGES_NOTE,
   PHONE_DEMO_NUMBER,
   PILOT,
-  PILOT_BOOKING_NOTE,
   SETUP_WAIVED_NOTE,
 } from "@/lib/clinics-config"
 import { formatAed } from "@/lib/clinics-pricing"
@@ -132,7 +133,7 @@ export function ClinicsBuiltFor() {
         <SectionHeading
           id="built-for-title"
           eyebrow="Built for"
-          title="Private clinics in the Gulf and Egypt"
+          title="Private clinics in Dubai and the wider Gulf"
           intro="For owners, medical directors and practice managers who want every enquiry answered."
         />
         <ul className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -158,14 +159,14 @@ export function ClinicsProducts() {
     "Replies in seconds, 24/7, on your WhatsApp Business number",
     "Answers treatment, price-range, location and hours questions from your clinic's own information",
     "Understands text and voice notes, in English and Arabic",
-    "Qualifies the enquiry (treatment, timing, budget) and books patients straight into your calendar or booking system",
+    "Qualifies the enquiry (treatment, timing, budget) and starts the booking",
     "Follows up with enquiries that went quiet",
     "Escalates urgent or sensitive cases to a person",
   ]
   const calling = [
     "Answers missed calls: busy lines, after hours, Fridays and weekends",
     "Runs on a local number your clinic forwards to; you keep your existing number",
-    "Answers common questions and books patients straight into your calendar or booking system",
+    "Answers common questions and starts the booking",
     "Sends your team a summary after every call",
   ]
   return (
@@ -259,6 +260,17 @@ export function ClinicsControl() {
             </div>
           ))}
         </div>
+        <div className={`${card} mx-auto mt-6 max-w-6xl p-6 md:p-8`}>
+          <div className="flex items-start gap-4">
+            <span className="hidden sm:block">
+              <IconBadge icon={CalendarCheck} />
+            </span>
+            <div>
+              <h3 className="text-lg font-semibold">{BOOKING_TITLE}</h3>
+              <p className="mt-1 leading-relaxed text-muted-foreground">{BOOKING_TEXT}</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   )
@@ -267,7 +279,7 @@ export function ClinicsControl() {
 /* 6. How it works ----------------------------------------------------------------------------- */
 
 export function ClinicsHowItWorks() {
-  const steps: { icon: LucideIcon; title: string; text: string; note?: string }[] = [
+  const steps: { icon: LucideIcon; title: string; text: string }[] = [
     {
       icon: ClipboardList,
       title: "We set it up with your clinic's details",
@@ -282,7 +294,6 @@ export function ClinicsHowItWorks() {
       icon: Rocket,
       title: "Go live on your WhatsApp number",
       text: "Patients message the number they already use. With the calling add-on, you forward missed calls to your local AI line.",
-      note: PILOT_BOOKING_NOTE,
     },
   ]
   return (
@@ -301,7 +312,6 @@ export function ClinicsHowItWorks() {
                 {s.title}
               </h3>
               <p className="leading-relaxed text-muted-foreground">{s.text}</p>
-              {s.note ? <p className="mt-3 border-t border-border pt-3 text-sm leading-relaxed text-muted-foreground">{s.note}</p> : null}
             </li>
           ))}
         </ol>
@@ -320,7 +330,7 @@ export function ClinicsHandles() {
     { icon: Clock, text: "Opening hours, Fridays and holidays" },
     { icon: Mic, text: "Voice notes in Arabic and English" },
     { icon: Languages, text: "Patients switching between Arabic and English" },
-    { icon: CalendarCheck, text: "Bookings straight into your calendar or booking system" },
+    { icon: CalendarCheck, text: "Bookings 24/7" },
     { icon: BellRing, text: "Follow-ups for enquiries that went quiet" },
     { icon: Siren, text: "Urgent or sensitive cases escalated to staff" },
     { icon: PhoneMissed, text: "Missed calls, with the calling add-on" },
