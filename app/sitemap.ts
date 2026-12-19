@@ -4,6 +4,7 @@ import { slugify } from "@/lib/utils"
 import { absoluteSiteUrl, getSiteOrigin } from "@/lib/site-url"
 import { unstable_noStore } from "next/cache"
 import { getFileArticles } from "@/lib/blog-files"
+import { isRedirected } from "@/lib/merge-posts"
 import { INDUSTRIES_HUB_PATH, START_PROJECT_PATH, indexableIndustries, industryPath } from "@/lib/industries"
 
 function blogPostPath(post: { slug?: string | null; title?: string }): string | null {
@@ -113,7 +114,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Articles kept in the repo (content/blog).
   const fileArticlePages: MetadataRoute.Sitemap = getFileArticles().map((article) => ({
     url: absoluteSiteUrl(`/blog/${article.slug}`),
-    lastModified: article.date,
+    lastModified: article.updated || article.date,
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }))
@@ -127,7 +128,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     blogPages = posts
       .map((post) => {
         const pathSlug = blogPostPath(post)
-        if (!pathSlug) return null
+        if (!pathSlug || isRedirected(pathSlug)) return null
         return {
           url: absoluteSiteUrl(`/blog/${pathSlug}`),
           lastModified: post.updated_at || post.date || currentDate,

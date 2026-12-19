@@ -14,6 +14,8 @@ export type FileArticle = {
   description: string
   /** YYYY-MM-DD */
   date: string
+  /** YYYY-MM-DD, only when an older article was rewritten. */
+  updated?: string
   author: string
   slug: string
   tags: string[]
@@ -44,6 +46,7 @@ function parse(file: string): FileArticle {
     title: data.title,
     description: data.description,
     date: data.date,
+    updated: data.updated,
     author: data.author,
     slug: data.slug,
     tags: list(data.tags),

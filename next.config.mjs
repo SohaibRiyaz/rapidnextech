@@ -1,3 +1,8 @@
+import { readFileSync } from "fs"
+
+// Old blog posts merged into stronger ones: old slug -> final page. Always point at the final page (no chains).
+const blogRedirects = JSON.parse(readFileSync(new URL("./content/blog-redirects.json", import.meta.url), "utf8"))
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   eslint: {
@@ -27,6 +32,11 @@ const nextConfig = {
 
   async redirects() {
     return [
+      ...Object.entries(blogRedirects).map(([slug, destination]) => ({
+        source: `/blog/${slug}`,
+        destination,
+        statusCode: 301,
+      })),
       {
         source: "/book/dental",
         destination: "/contact?bookingSource=dental&fromBook=1",
