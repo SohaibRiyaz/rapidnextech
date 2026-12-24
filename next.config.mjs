@@ -1,4 +1,9 @@
 import { readFileSync } from "fs"
+import { fileURLToPath } from "url"
+
+// Build fonts from the copies in fonts/google, not from Google (its replies sometimes broke builds at random).
+// After adding or changing a next/font/google font, run: node scripts/save-google-fonts.js
+process.env.NEXT_FONT_GOOGLE_MOCKED_RESPONSES = fileURLToPath(new URL("./fonts/google/responses.cjs", import.meta.url))
 
 // Old blog posts merged into stronger ones: old slug -> final page. Always point at the final page (no chains).
 const blogRedirects = JSON.parse(readFileSync(new URL("./content/blog-redirects.json", import.meta.url), "utf8"))
