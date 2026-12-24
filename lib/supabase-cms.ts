@@ -450,12 +450,13 @@ export class BlogCommentsCMS {
   static async getCommentsForPost(postSlug: string): Promise<BlogComment[]> {
     const { data, error } = await supabase
       .from("blog_comments")
-      .select("*")
+      // Never the email: visitors aren't allowed to read that column.
+      .select("id, post_slug, name, website, content, is_approved, created_at, updated_at")
       .eq("post_slug", postSlug)
       .eq("is_approved", true)
       .order("created_at", { ascending: true })
     if (error) throw error
-    return data || []
+    return (data || []) as BlogComment[]
   }
 
   static async getAllComments(): Promise<BlogComment[]> {
@@ -467,14 +468,10 @@ export class BlogCommentsCMS {
     return data || []
   }
 
-  static async addComment(comment: Omit<BlogComment, "id" | "created_at" | "updated_at" | "is_approved">): Promise<BlogComment> {
-    const { data, error } = await supabase
-      .from("blog_comments")
-      .insert([comment])
-      .select()
-      .single()
+  /** Returns nothing: a new comment waits for approval, so the visitor can't read it back. */
+  static async addComment(comment: Omit<BlogComment, "id" | "created_at" | "updated_at" | "is_approved">): Promise<void> {
+    const { error } = await supabase.from("blog_comments").insert([comment])
     if (error) throw error
-    return data
   }
 
   static async approveComment(id: number): Promise<BlogComment> {
