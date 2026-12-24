@@ -363,7 +363,7 @@ Run with Node 20.20.0 / npm 10.8.2. No files were changed, except that tool-gene
 ## 11. Risks
 
 ### 11.1 Security (independent of the rewrite; flagged for you to action)
-1. **Plain-text admin credentials committed to a public GitHub repo**: `docs/DATABASE_SCHEMA.md:101` and `docs/MIGRATION_SUMMARY.md:10,46` (old `admin@rapidxtech.com` account + password). The remote is `github.com/SohaibRiyaz/rapidnextech` and history shows "pushing as public repo". Assume compromised: rotate/delete that Supabase user and scrub history.
+1. **Admin login in the docs:** removed. Admin users are managed in Supabase Auth only.
 2. **RLS:** per `supabase_structure.md`, RLS is *disabled* on `projects`, `blog_posts`, `client_reviews`, and the anon key ships in every client bundle. Anyone could edit or delete site content. I can't verify the live state read-only; please confirm in the dashboard.
 3. **Any authenticated Supabase user = admin** (no role check). If public sign-ups are enabled in Supabase Auth, anyone can create an account and get write access (storage, partners, and any table with "authenticated" policies).
 4. `/api/ai-blog-image` is **unauthenticated** and uses `SUPABASE_SERVICE_ROLE_KEY` + an HF token. Anyone can burn credits and upload files to your public bucket.

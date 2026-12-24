@@ -97,8 +97,7 @@ WHERE id = 1;
 
 ### 6. Authentication
 
-- **Admin Email**: admin@rapidxtech.com
-- **Password**: Admin@RapidXTech1
+- **Admin login**: Not stored in this repo. Users are managed in Supabase Auth.
 - **Authentication**: Uses Supabase Auth (no more hardcoded credentials)
 
 ### 7. Field Naming Convention
