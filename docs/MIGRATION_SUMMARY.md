@@ -7,7 +7,7 @@ Successfully migrated from hardcoded authentication and localStorage CMS to Supa
 
 ### 1. Authentication System Overhaul
 - **Replaced hardcoded credentials** with Supabase Authentication
-- **New admin credentials**: admin@rapidxtech.com / Admin@RapidXTech1
+- **Admin login**: Managed in Supabase Auth (not stored in this repo)
 - **Updated auth.ts**: Now uses Supabase `signInWithPassword()` and session management
 - **Updated admin-auth.tsx**: Simplified component using Supabase auth hook with email-based login
 - **Removed duplicate logic**: Eliminated redundant authentication code
@@ -43,7 +43,7 @@ Successfully migrated from hardcoded authentication and localStorage CMS to Supa
 3. Copy the public URL for each image
 
 ### Step 2: Add Project
-1. Login to admin panel with: admin@rapidxtech.com / Admin@RapidXTech1
+1. Log in to the admin panel
 2. Click "Add Project" in the dashboard
 3. Fill in project details
 4. In the Images section, click "Add Image" for each image
@@ -91,7 +91,7 @@ Images are stored in the `images` JSONB field as:
 
 ## 🧪 Testing Recommendations
 
-1. **Authentication**: Test login/logout with admin@rapidxtech.com
+1. **Authentication**: Test admin login and logout
 2. **CRUD Operations**: Create, read, update, delete projects
 3. **Image Management**: Test adding/removing image URLs in the form
 4. **Field Mapping**: Verify all project fields save and display correctly
